@@ -7,6 +7,7 @@ import { usePlayStore } from '../stores/play';
 import CastList from './CastList.vue';
 import DictionaryList from './DictionaryList.vue';
 import NotesList from './NotesList.vue';
+import RevisionsList from './RevisionsList.vue';
 
 const { t, locale } = useI18n();
 const store = usePlayStore();
@@ -66,6 +67,7 @@ function update(key: keyof TitlePage, event: Event) {
       </label>
       <p class="hint">{{ t('panel.titlePageHint') }} {{ t('panel.languageHint') }} {{ t(`panel.formatHints.${playFormat(store.play)}`) }}</p>
     </section>
+    <RevisionsList />
     <NotesList />
     <CastList />
     <DictionaryList />
