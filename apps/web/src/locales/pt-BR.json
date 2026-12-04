@@ -108,6 +108,25 @@
     "description": "Descrição de {name}",
     "descriptionPlaceholder": "Quem é (ex.: rei da Escócia)"
   },
+  "revisions": {
+    "title": "Revisões",
+    "hint": "Depois de distribuir a peça, comece uma revisão: o que você mudar fica marcado na cor dela, e o PDF leva um asterisco na margem das linhas alteradas.",
+    "none": "Nenhuma revisão ainda: o texto é o original.",
+    "current": "Atual",
+    "start": "Nova revisão ({color})",
+    "confirmStart": "Começar a revisão {color}? As marcas da revisão atual saem do texto; ela fica só no histórico.",
+    "label": "Revisão {color} – {date}",
+    "colors": {
+      "blue": "azul",
+      "pink": "rosa",
+      "yellow": "amarela",
+      "green": "verde",
+      "goldenrod": "dourada",
+      "buff": "bege",
+      "salmon": "salmão",
+      "cherry": "cereja"
+    }
+  },
   "dictionary": {
     "title": "Dicionário da peça",
     "hint": "Palavras que o corretor aceita nesta peça, como nomes e termos antigos. Elas vão junto com o arquivo. Também dá para acrescentar pelo botão direito numa palavra sublinhada.",

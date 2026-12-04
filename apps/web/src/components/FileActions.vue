@@ -18,6 +18,7 @@ import { onOpenRequests } from '../files/requests';
 import { ImportError } from '../import';
 import { scriptFonts } from '../print/fonts';
 import { playToPdf } from '../print/pdf';
+import { revisionLabel } from '../revisions';
 import { useNotice } from '../stores/notice';
 import { usePlayStore } from '../stores/play';
 
@@ -87,7 +88,12 @@ const hasCuts = computed(() =>
 
 const exportPdf = (cuts: 'omit' | 'strike' = 'omit') =>
   run(async () => {
-    const labels = { continues: t('print.continues'), continued: t('print.continued'), cast: t('print.cast') };
+    const labels = {
+      continues: t('print.continues'),
+      continued: t('print.continued'),
+      cast: t('print.cast'),
+      revisions: (store.play.revisions ?? []).map(revisionLabel),
+    };
     const bytes = await playToPdf(store.play, await scriptFonts(), labels, cuts);
     const base = store.fileName?.replace(/\.mbth$/i, '') || store.play.titlePage.title || t('app.untitled');
     const name = cuts === 'strike' ? `${base} (${t('file.directorSuffix')})` : base;
