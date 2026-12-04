@@ -4,6 +4,7 @@ import { addCharacter } from './characters';
 import { newId } from './ids';
 import { MbthError, readMbth, writeMbth } from './mbth';
 import { createPlay, SCHEMA_VERSION, type Play } from './model';
+import { startRevision } from './revisions';
 
 function samplePlay(): Play {
   const { play, character } = addCharacter(createPlay({ title: 'Macbeth', author: 'Shakespeare' }), 'Macbeth');
@@ -157,5 +158,19 @@ describe('formatação da peça no arquivo', () => {
     const play = { ...samplePlay(), format: 'centered' as const };
     expect(readMbth(writeMbth({ play, extras: {} })).play.format).toBe('centered');
     expect(() => readMbth(zipWithPlay({ ...samplePlay(), format: 2 }))).toThrow('format');
+  });
+});
+
+describe('revisões no arquivo', () => {
+  it('guarda as revisões e o texto do começo da atual', () => {
+    const play = startRevision(samplePlay(), '2026-12-10');
+    const read = readMbth(writeMbth({ play, extras: {} })).play;
+    expect(read.revisions).toEqual([{ color: 'blue', date: '2026-12-10' }]);
+    expect(read.revisionBase).toEqual(play.revisionBase);
+  });
+
+  it('recusa revisão sem data ou texto que não é texto', () => {
+    expect(() => readMbth(zipWithPlay({ ...samplePlay(), revisions: [{ color: 'blue' }] }))).toThrow('revisions[0].date');
+    expect(() => readMbth(zipWithPlay({ ...samplePlay(), revisionBase: { x: { text: 1 } } }))).toThrow('revisionBase.x.text');
   });
 });

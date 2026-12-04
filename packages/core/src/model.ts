@@ -118,7 +118,32 @@ export interface Play {
   dictionary?: string[];
   /** Ausente: Em linha. */
   format?: PlayFormat;
+  /** Rodadas de revisão, da primeira à atual (revisions.ts). */
+  revisions?: Revision[];
+  /** Como a peça estava quando a revisão atual começou. */
+  revisionBase?: RevisionBase;
 }
+
+/**
+ * Sequência padrão de cores de revisão (teatro e cinema). O original é o
+ * branco; depois da última, a sequência recomeça.
+ */
+export const REVISION_COLORS = ['blue', 'pink', 'yellow', 'green', 'goldenrod', 'buff', 'salmon', 'cherry'] as const;
+
+export type RevisionColor = (typeof REVISION_COLORS)[number];
+
+export interface Revision {
+  color: RevisionColor;
+  /** Dia em que a revisão começou (AAAA-MM-DD). */
+  date: string;
+}
+
+/**
+ * O que cada parte da peça tinha no começo da revisão atual, pelo id: o
+ * texto de falas e rubricas, o personagem e o parentético das falas, o
+ * título (e o lugar) de atos e cenas.
+ */
+export type RevisionBase = Record<Id, { text?: string; characterId?: Id; parenthetical?: string; title?: string; place?: string }>;
 
 export function createScene(title = 'Cena 1'): Scene {
   return { id: newId(), title, elements: [] };

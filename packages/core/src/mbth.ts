@@ -130,6 +130,21 @@ export function validatePlay(data: unknown): Play {
     });
   }
 
+  // Cor desconhecida (de uma versão mais nova) é aceita, como a formatação.
+  if (play.revisions !== undefined) {
+    arr(play.revisions, 'peça.revisions').forEach((item, i) => {
+      const revision = obj(item, `peça.revisions[${i}]`);
+      str(revision, 'color', `peça.revisions[${i}]`);
+      str(revision, 'date', `peça.revisions[${i}]`);
+    });
+  }
+  if (play.revisionBase !== undefined) {
+    for (const [id, item] of Object.entries(obj(play.revisionBase, 'peça.revisionBase'))) {
+      const entry = obj(item, `peça.revisionBase.${id}`);
+      for (const key of ['text', 'characterId', 'parenthetical', 'title', 'place']) str(entry, key, `peça.revisionBase.${id}`, true);
+    }
+  }
+
   const characterIds = new Set<string>();
   arr(play.characters, 'peça.characters').forEach((item, i) => {
     const path = `peça.characters[${i}]`;
