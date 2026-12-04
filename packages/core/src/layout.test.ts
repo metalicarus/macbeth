@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { addCharacter } from './characters';
 import { newId } from './ids';
 import { layoutPlay, wrap, type LaidOutPage, type Line, type LayoutOptions } from './layout';
-import { createPlay, type Act, type Play, type SceneElement } from './model';
+import { createPlay, type Act, type Play, type SceneElement, type Speech } from './model';
+import { startRevision } from './revisions';
 
 const text = (line: Line) => line.spans.map((s) => s.text).join('');
 const pageTexts = (page: LaidOutPage) => page.lines.map(text);
@@ -262,5 +263,70 @@ describe('formatação Centralizado', () => {
     expect(pages[0]!.lines.at(-1)).toMatchObject({ align: 'center', spans: [{ text: '(continua)' }] });
     expect(pages[1]!.lines[0]).toMatchObject({ align: 'center', spans: [{ text: 'MACBETH (cont.)' }] });
     expect([...pageTexts(pages[0]!), ...pageTexts(pages[1]!)].join(' ').match(/palavra/g)).toHaveLength(30);
+  });
+});
+
+describe('revisões na paginação', () => {
+  /** A peça depois de começar uma revisão e trocar o texto do elemento `index` do primeiro ato. */
+  function revise(play: Play, index: number, change: (element: SceneElement) => SceneElement | null): Play {
+    const revised = startRevision(play, '2026-12-10');
+    const act = revised.acts[0]!;
+    const scene = act.scenes[0]!;
+    const elements = scene.elements.flatMap((e, i) => (i === index ? [change(e)].filter((x) => x !== null) : [e]));
+    return { ...revised, acts: [{ ...act, scenes: [{ ...scene, elements }] }, ...revised.acts.slice(1)] };
+  }
+  const revisedTexts = (pages: LaidOutPage[]) => pages.flatMap((p) => p.lines.filter((l) => l.revised).map(text));
+  const labels = { ...options().labels, revisions: ['Revisão azul – 10/12/2026'] };
+
+  it('sem revisão, nenhuma linha é marcada e as páginas não têm cabeçalho', () => {
+    const pages = layoutPlay(playWith(['Macbeth'], (c) => [speech(c.Macbeth!, 'Dia tão feio.')]), options());
+    expect(revisedTexts(pages)).toEqual([]);
+    expect(pages[0]!.header).toBeUndefined();
+  });
+
+  it('marca só as linhas com texto alterado', () => {
+    const long = 'Dia tão feio e tão belo eu nunca vi. Dia tão feio e tão belo eu nunca vi.';
+    const play = playWith(['Macbeth'], (c) => [speech(c.Macbeth!, long), direction('Trovão.')]);
+    const pages = layoutPlay(
+      revise(play, 0, (e) => ({ ...e, text: long.replace('nunca vi. Dia', 'jamais vi. Dia') })),
+      options({ labels }),
+    );
+    expect(revisedTexts(pages)).toEqual(['belo eu jamais vi. Dia tão']);
+    expect(pages[0]!.header).toBe('Revisão azul – 10/12/2026');
+  });
+
+  it('trocar o parentético marca o nome; fala nova é marcada inteira', () => {
+    const play = playWith(['Macbeth'], (c) => [speech(c.Macbeth!, 'Dia tão feio.')]);
+    expect(revisedTexts(layoutPlay(revise(play, 0, (e) => ({ ...e, parenthetical: 'baixo' })), options()))).toEqual([
+      'MACBETH – (baixo) Dia tão',
+    ]);
+    expect(revisedTexts(layoutPlay(revise(play, 0, (e) => ({ ...e, id: newId() })), options()))).toEqual(['MACBETH – Dia tão feio.']);
+  });
+
+  it('no Centralizado, marca o nome e só as linhas alteradas do texto', () => {
+    const play = { ...playWith(['Macbeth'], (c) => [speech(c.Macbeth!, 'Dia tão feio e tão belo eu nunca vi.')]), format: 'centered' as const };
+    const pages = layoutPlay(revise(play, 0, (e) => ({ ...e, characterId: (e as Speech).characterId, parenthetical: 'baixo' })), options());
+    expect(revisedTexts(pages)).toEqual(['MACBETH', '(baixo)']);
+  });
+
+  it('marca título de cena alterado', () => {
+    const play = playWith(['Macbeth'], (c) => [speech(c.Macbeth!, 'Dia tão feio.')]);
+    const revised = startRevision(play, '2026-12-10');
+    const act = revised.acts[0]!;
+    const changed = { ...revised, acts: [{ ...act, scenes: [{ ...act.scenes[0]!, title: 'Cena 2' }] }] };
+    expect(revisedTexts(layoutPlay(changed, options()))).toEqual(['Cena 2']);
+  });
+
+  it('cortar um trecho não deixa espaço duplo', () => {
+    const play = playWith(['Macbeth'], (c) => [{ ...speech(c.Macbeth!, 'Dia tão feio.'), cuts: [{ from: 4, to: 7 }] }]);
+    expect(pageTexts(layoutPlay(play, options())[0]!)).toContain('MACBETH – Dia feio.');
+  });
+
+  it('a folha de rosto lista as revisões no pé', () => {
+    const play = { ...playWith(['Macbeth'], (c) => [speech(c.Macbeth!, 'Dia.')]), titlePage: { title: 'Macbeth', author: '' } };
+    const cover = layoutPlay(play, options({ labels: { ...labels, revisions: ['Revisão azul – 10/12/2026', 'Revisão rosa – 20/12/2026'] } }))[0]!;
+    expect(cover.lines).toHaveLength(12);
+    expect(pageTexts(cover).slice(-2)).toEqual(['Revisão azul – 10/12/2026', 'Revisão rosa – 20/12/2026']);
+    expect(cover.header).toBeUndefined();
   });
 });
