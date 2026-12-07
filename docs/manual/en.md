@@ -32,6 +32,8 @@ To start your own play, click **New** (Ctrl+N). A new play comes with one act an
 - **Page**, in the middle: the text of the play.
 - **Play panel**, on the right: title page, language and layout, revisions, notes, characters and the play's dictionary.
 
+**Zoom.** To read larger or see more text at once, use the **− 100% +** control above the page, **Ctrl+=** and **Ctrl+−**, or Ctrl + mouse wheel. Click the number, or press **Ctrl+0**, to go back to 100%. Zoom goes from 50% to 200%, only changes the screen (the PDF stays the same) and is kept on this computer.
+
 ## Writing
 
 A play is made of **elements**: act, scene, stage direction and speech. A speech has three parts: the character name, an optional parenthetical (such as "aside" or "to Banquo") and the text.
@@ -89,6 +91,8 @@ In the Play panel:
 
 In **Rehearse** mode, pick the character under **I'm rehearsing** and the section (one scene or the whole play). Your lines show as **Hidden**, **First letters** or **Visible**. The cue (the end of the previous speech, or the whole speech) is highlighted.
 
+Under **Text size**, make the rehearsal text larger or smaller (also with Ctrl+= and Ctrl+−), separately from the Write zoom.
+
 Say your line, then check it: click it or press **Space** (or Enter) to reveal it. The counter shows how many lines you have checked; **Start over** goes back to the beginning.
 
 ## Files
@@ -132,5 +136,6 @@ The **?** menu → **Keyboard shortcuts** (or Ctrl+/ or F1) shows the full list.
 | Ctrl+Z / Ctrl+Shift+Z | Undo / Redo |
 | Ctrl+Shift+X | Cut or restore |
 | Ctrl+Alt+M | New note |
+| Ctrl+= / Ctrl+− / Ctrl+0 | Zoom in / out / back to 100% |
 | Space | In rehearsal, reveal your next line |
 | Ctrl+/ or F1 | Keyboard shortcuts |
