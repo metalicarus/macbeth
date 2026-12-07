@@ -225,7 +225,8 @@
       "suggestions": "Sugerencias de personaje",
       "editing": "Edición",
       "help": "Ayuda",
-      "rehearse": "Ensayar"
+      "rehearse": "Ensayar",
+      "zoom": "Zoom"
     },
     "items": {
       "new": "Nueva obra",
@@ -254,7 +255,10 @@
       "cut": "Corta el texto seleccionado o, sin selección, el parlamento entero; otra vez, deshace el corte",
       "note": "Nueva nota en el parlamento o la acotación donde está el cursor",
       "shortcuts": "Muestra estos atajos",
-      "revealNext": "Muestra tu siguiente parlamento"
+      "revealNext": "Muestra tu siguiente parlamento",
+      "zoomIn": "Amplía el texto (Escribir y Ensayar)",
+      "zoomOut": "Reduce el texto",
+      "zoomReset": "Devuelve el texto al 100%"
     },
     "keys": {
       "space": "Espacio"
@@ -323,5 +327,12 @@
         "text": "Los atajos, el manual, esta guía y la obra de ejemplo están en este menú. Para empezar tu obra, haz clic en Nuevo."
       }
     }
+  },
+  "zoom": {
+    "label": "Zoom",
+    "in": "Ampliar",
+    "out": "Reducir",
+    "reset": "Volver al 100%",
+    "textSize": "Tamaño del texto"
   }
 }

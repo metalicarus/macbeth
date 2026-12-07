@@ -68,6 +68,14 @@ export const SHORTCUTS: ShortcutGroup[] = [
     ],
   },
   {
+    title: 'zoom',
+    items: [
+      { keys: [['Mod', '=']], description: 'zoomIn' },
+      { keys: [['Mod', '−']], description: 'zoomOut' },
+      { keys: [['Mod', '0']], description: 'zoomReset' },
+    ],
+  },
+  {
     title: 'rehearse',
     items: [{ keys: [['Space'], ['Enter']], description: 'revealNext' }],
   },

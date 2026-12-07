@@ -23,11 +23,13 @@ import { usePlayStore } from './stores/play';
 import { usePreferences } from './stores/preferences';
 import { checkForUpdates } from './updates';
 import { isFirstRun, markWelcomed } from './welcome';
+import { stepZoom } from './zoom';
 
 const { t, locale } = useI18n();
 const store = usePlayStore();
 const { play, fileName, dirty } = storeToRefs(store);
-const { panelOpen, outlineOpen } = storeToRefs(usePreferences());
+const preferences = usePreferences();
+const { panelOpen, outlineOpen } = storeToRefs(preferences);
 const { mode } = storeToRefs(useNavigation());
 
 // O Sumário só faz sentido junto do texto; na Estrutura a tabela ocupa o lugar.
@@ -81,7 +83,23 @@ onMounted(async () => {
 const shortcutsOpen = ref(false);
 const aboutOpen = ref(false);
 
+/** Ctrl+= aumenta, Ctrl+− diminui e Ctrl+0 volta a 100%: a página no Escrever, o texto no Ensaiar. */
+function zoomKey(event: KeyboardEvent): boolean {
+  const current = mode.value;
+  if (!(event.ctrlKey || event.metaKey) || event.altKey || current === 'structure') return false;
+  const zoom = preferences.zoom;
+  if (event.key === '=' || event.key === '+') zoom[current] = stepZoom(zoom[current], 1);
+  else if (event.key === '-') zoom[current] = stepZoom(zoom[current], -1);
+  else if (event.key === '0') zoom[current] = 1;
+  else return false;
+  return true;
+}
+
 function onKeydown(event: KeyboardEvent) {
+  if (zoomKey(event)) {
+    event.preventDefault();
+    return;
+  }
   const isHelp = event.key === 'F1' || ((event.ctrlKey || event.metaKey) && event.key === '/');
   if (!isHelp) return;
   event.preventDefault();
