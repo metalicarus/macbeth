@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { playFormat, playLanguage, suggestCharacters } from '@macbeth/core';
+import { currentRevision, playFormat, playLanguage, suggestCharacters } from '@macbeth/core';
 import { Placeholder } from '@tiptap/extensions/placeholder';
 import { UndoRedo } from '@tiptap/extensions/undo-redo';
 import { EditorState } from '@tiptap/pm/state';
@@ -14,6 +14,7 @@ import { PlayKeymap } from '../editor/keymap';
 import { elementIdAt, goToElement } from '../editor/navigate';
 import { addNote, NotePins } from '../editor/notes';
 import { renameCues } from '../editor/rename';
+import { redrawRevisionMarks, RevisionMarks } from '../editor/revision-marks';
 import { redrawSpellCheck, resetSpellCheck, SpellCheck } from '../editor/spellcheck';
 import { playExtensions } from '../editor/schema';
 import { UniqueIds } from '../editor/unique-ids';
@@ -79,6 +80,10 @@ const editor = useEditor({
     PlayKeymap,
     CutCommand,
     NotePins.configure({ onOpen: showNote }),
+    RevisionMarks.configure({
+      base: () => store.play.revisionBase,
+      characterName: (id) => store.play.characters.find((c) => c.id === id)?.name,
+    }),
     SpellCheck.configure({
       misspelled: (words) => spellClient.misspelled(words),
       isAccepted: (word) => {
@@ -188,6 +193,14 @@ watch(
   { immediate: true },
 );
 
+// Revisão nova (ou outro arquivo): as marcas passam a comparar com outro texto.
+watch(
+  () => store.play.revisionBase,
+  () => {
+    if (editor.value) redrawRevisionMarks(editor.value.view);
+  },
+);
+
 // Personagens mudaram: os nomes aceitos mudam, sem precisar perguntar de novo ao corretor.
 watch(characterWords, () => {
   if (editor.value) redrawSpellCheck(editor.value.view);
@@ -199,6 +212,12 @@ const placeholderVars = computed(() =>
     Object.values(PLACEHOLDER_KEYS).map((key) => [`--ph-${key}`, JSON.stringify(t(`editor.placeholder.${key}`))]),
   ),
 );
+
+/** A cor da revisão atual, para as marcas do texto alterado. */
+const revisionColor = computed(() => {
+  const revision = currentRevision(store.play);
+  return revision ? { '--rev-current': `var(--rev-${revision.color}, 128 128 128)` } : {};
+});
 
 function cut() {
   const ed = editor.value;
@@ -225,7 +244,7 @@ onBeforeUnmount(() => {
     ref="page"
     class="page"
     :class="[`fmt-${playFormat(store.play)}`, { 'hide-cuts': !preferences.showCuts }]"
-    :style="placeholderVars"
+    :style="[placeholderVars, revisionColor]"
   >
     <EditorContent :editor="editor" />
     <CueSuggestList v-if="editor && page && suggestion.open" :editor="editor" :state="suggestion" :container="page" />
@@ -313,6 +332,22 @@ onBeforeUnmount(() => {
   color: var(--cut);
   text-decoration: line-through;
   text-decoration-thickness: 1.5px;
+}
+
+/*
+ * Revisão atual: o texto alterado ganha um fundo na cor dela, e o elemento,
+ * uma barra na margem direita (onde o PDF põe o asterisco). A margem
+ * negativa compensa o recuo, para a barra não estreitar o texto.
+ */
+.page :deep(.rev-text) {
+  background: rgb(var(--rev-current) / 28%);
+  border-radius: 2px;
+}
+
+.page :deep(.revised) {
+  margin-right: -24px;
+  padding-right: 20px;
+  border-right: 4px solid rgb(var(--rev-current));
 }
 
 /* Alfinete de nota na margem, à esquerda do elemento. */

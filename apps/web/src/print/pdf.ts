@@ -7,7 +7,9 @@ import { PDFDocument, rgb, type PDFFont } from 'pdf-lib';
  * convertem linhas e caracteres em pontos: as regras de página ficam no core.
  *
  * A4, margens de 2,5 cm e Courier Prime 12 pt com 12 pt entre linhas, o
- * padrão de 6 linhas por polegada dos roteiros.
+ * padrão de 6 linhas por polegada dos roteiros. Linha alterada na revisão
+ * atual leva um asterisco na margem direita; a revisão vai no alto da
+ * página, à esquerda do número.
  */
 
 export interface FontFiles {
@@ -64,11 +66,17 @@ export async function playToPdf(
       const width = font.regular.widthOfTextAtSize(label, FONT_SIZE);
       page.drawText(label, { x: PAGE_WIDTH - MARGIN - width, y: PAGE_HEIGHT - MARGIN / 2, size: FONT_SIZE, font: font.regular, color: INK });
     }
+    if (laidOut.header) {
+      page.drawText(laidOut.header, { x: MARGIN, y: PAGE_HEIGHT - MARGIN / 2, size: FONT_SIZE, font: font.regular, color: INK });
+    }
 
     laidOut.lines.forEach((line, i) => {
       const length = line.spans.reduce((sum, s) => sum + s.text.length, 0);
       let x = MARGIN + (line.align === 'center' ? (textWidth - length * charWidth) / 2 : (line.indent ?? 0) * charWidth);
       const y = PAGE_HEIGHT - MARGIN - (i + 1) * LEADING;
+      if (line.revised) {
+        page.drawText('*', { x: PAGE_WIDTH - MARGIN + charWidth, y, size: FONT_SIZE, font: font.regular, color: INK });
+      }
       for (const span of line.spans) {
         page.drawText(span.text, { x, y, size: FONT_SIZE, font: fontFor(span), color: INK });
         const width = span.text.length * charWidth;

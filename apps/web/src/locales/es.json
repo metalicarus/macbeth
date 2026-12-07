@@ -108,6 +108,25 @@
     "description": "Descripción de {name}",
     "descriptionPlaceholder": "Quién es (p. ej.: rey de Escocia)"
   },
+  "revisions": {
+    "title": "Revisiones",
+    "hint": "Después de repartir la obra, empieza una revisión: lo que cambies queda marcado en su color, y el PDF lleva un asterisco en el margen de las líneas cambiadas.",
+    "none": "Aún no hay revisiones: el texto es el original.",
+    "current": "Actual",
+    "start": "Nueva revisión ({color})",
+    "confirmStart": "¿Empezar la revisión {color}? Las marcas de la revisión actual salen del texto; queda solo en el historial.",
+    "label": "Revisión {color} – {date}",
+    "colors": {
+      "blue": "azul",
+      "pink": "rosa",
+      "yellow": "amarilla",
+      "green": "verde",
+      "goldenrod": "dorada",
+      "buff": "beige",
+      "salmon": "salmón",
+      "cherry": "cereza"
+    }
+  },
   "dictionary": {
     "title": "Diccionario de la obra",
     "hint": "Palabras que el corrector acepta en esta obra, como nombres y términos antiguos. Van junto con el archivo. También se pueden añadir con el botón derecho sobre una palabra subrayada.",

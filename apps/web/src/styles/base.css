@@ -9,6 +9,21 @@
   --font-script: 'Courier Prime', 'Courier New', monospace;
 }
 
+/*
+ * Cores das revisões, como triplas RGB para variar a transparência: o fundo
+ * do texto alterado é a cor bem clara, a barra na margem é a cor cheia.
+ */
+:root {
+  --rev-blue: 74 134 232;
+  --rev-pink: 236 112 160;
+  --rev-yellow: 230 190 30;
+  --rev-green: 76 175 80;
+  --rev-goldenrod: 218 165 32;
+  --rev-buff: 196 164 120;
+  --rev-salmon: 250 128 114;
+  --rev-cherry: 200 40 70;
+}
+
 :root,
 :root[data-look='papel'] {
   color-scheme: light;

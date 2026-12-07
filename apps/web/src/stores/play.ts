@@ -7,6 +7,7 @@ import {
   readMbth,
   removeCharacter as removeFromCast,
   removeFromDictionary,
+  startRevision as beginRevision,
   renameCharacter as renameInCast,
   setCharacterColor as recolorInCast,
   setCharacterDescription as describeInCast,
@@ -28,6 +29,7 @@ import { fileProvider, IMPORT_FILES, suggestedFileName, type FileHandle, type Op
 import { rememberRecent } from '../files/recent';
 import { recoveryStore, type RecoveryCopy } from '../files/recovery';
 import { importPlay } from '../import';
+import { today } from '../revisions';
 
 /** Peça nova, escrita na língua da interface. */
 function newBlankPlay(): Play {
@@ -302,6 +304,11 @@ export const usePlayStore = defineStore('play', () => {
     if (next !== play.value) change(next);
   }
 
+  /** Começa hoje uma rodada de revisão: o que mudar daqui em diante fica marcado. */
+  function startRevision() {
+    change(beginRevision(play.value, today()));
+  }
+
   return {
     play,
     fileName,
@@ -322,6 +329,7 @@ export const usePlayStore = defineStore('play', () => {
     removeCharacter,
     addDictionaryWord,
     removeDictionaryWord,
+    startRevision,
     checkRecovery,
     clearBackup,
     /** Grava a cópia de segurança agora (antes de atualizar o app, por exemplo). */

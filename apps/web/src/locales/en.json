@@ -108,6 +108,25 @@
     "description": "Description of {name}",
     "descriptionPlaceholder": "Who they are (e.g. King of Scotland)"
   },
+  "revisions": {
+    "title": "Revisions",
+    "hint": "Once the play is out, start a revision: whatever you change is marked in its color, and the PDF gets an asterisk in the margin of changed lines.",
+    "none": "No revisions yet: this is the original text.",
+    "current": "Current",
+    "start": "New revision ({color})",
+    "confirmStart": "Start the {color} revision? The current revision's marks leave the text; it stays only in the history.",
+    "label": "{color} revision – {date}",
+    "colors": {
+      "blue": "Blue",
+      "pink": "Pink",
+      "yellow": "Yellow",
+      "green": "Green",
+      "goldenrod": "Goldenrod",
+      "buff": "Buff",
+      "salmon": "Salmon",
+      "cherry": "Cherry"
+    }
+  },
   "dictionary": {
     "title": "Play dictionary",
     "hint": "Words the spellchecker accepts in this play, such as names and archaic terms. They travel with the file. You can also add one by right-clicking an underlined word.",
