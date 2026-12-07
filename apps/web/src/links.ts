@@ -12,3 +12,8 @@ export async function openLink(url: string): Promise<void> {
     window.open(url, '_blank', 'noopener');
   }
 }
+
+/** O manual no GitHub, na língua da interface. */
+export function manualUrl(locale: string): string {
+  return `https://github.com/metalicarus/macbeth/blob/main/docs/manual/${locale}.md`;
+}

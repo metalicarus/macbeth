@@ -190,7 +190,10 @@
     "goTo": "Ir al texto de la nota {number}"
   },
   "help": {
-    "label": "Ayuda"
+    "label": "Ayuda",
+    "manual": "Manual",
+    "guide": "Guía de bienvenida",
+    "example": "Abrir obra de ejemplo"
   },
   "about": {
     "open": "Acerca de Macbeth",
@@ -290,5 +293,35 @@
     "reveal": "Mostrar el parlamento",
     "progress": "{done} de {total} parlamentos comprobados",
     "untitledScene": "Escena sin título"
+  },
+  "guide": {
+    "label": "Guía de bienvenida",
+    "progress": "{step} de {total}",
+    "skip": "Omitir",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "done": "Empezar",
+    "steps": {
+      "editor": {
+        "title": "Bienvenido a Macbeth",
+        "text": "Esta es la obra de ejemplo: Macbeth completa, en inglés. Cámbiala a tu gusto. En el texto, Enter crea el siguiente elemento (acto, escena, acotación, parlamento) y Tab pasa del nombre del personaje al parlamento. El formato sigue lo que escribes."
+      },
+      "modes": {
+        "title": "Tres modos",
+        "text": "Escribir es el texto. Estructura muestra quién habla en cada escena. Ensayar oculta los parlamentos del personaje que elijas, para pasar el texto desde el pie."
+      },
+      "panel": {
+        "title": "El panel Obra",
+        "text": "Portada, formato, revisiones, notas, personajes y el diccionario de la obra están aquí."
+      },
+      "export": {
+        "title": "PDF",
+        "text": "Genera el PDF listo para imprimir. Si la obra tiene cortes, eliges entre la versión de la función y la copia de dirección."
+      },
+      "help": {
+        "title": "Ayuda",
+        "text": "Los atajos, el manual, esta guía y la obra de ejemplo están en este menú. Para empezar tu obra, haz clic en Nuevo."
+      }
+    }
   }
 }

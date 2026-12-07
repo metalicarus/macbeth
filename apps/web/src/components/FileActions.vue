@@ -154,7 +154,7 @@ onBeforeUnmount(() => stopRequests?.());
     </button>
     <DropdownMenuRoot v-if="hasCuts">
       <DropdownMenuTrigger as-child>
-        <button type="button">{{ t('file.exportPdf') }} ▾</button>
+        <button type="button" data-guide="export">{{ t('file.exportPdf') }} ▾</button>
       </DropdownMenuTrigger>
       <DropdownMenuPortal>
         <DropdownMenuContent class="popup-menu" align="end" :side-offset="6">
@@ -169,7 +169,7 @@ onBeforeUnmount(() => stopRequests?.());
         </DropdownMenuContent>
       </DropdownMenuPortal>
     </DropdownMenuRoot>
-    <button v-else type="button" :title="`${t('file.exportPdf')} (Ctrl+P)`" @click="exportPdf()">
+    <button v-else type="button" data-guide="export" :title="`${t('file.exportPdf')} (Ctrl+P)`" @click="exportPdf()">
       {{ t('file.exportPdf') }}
     </button>
     <button

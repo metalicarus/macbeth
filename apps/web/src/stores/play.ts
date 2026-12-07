@@ -28,6 +28,7 @@ import { i18n } from '../i18n';
 import { fileProvider, IMPORT_FILES, suggestedFileName, type FileHandle, type OpenedFile } from '../files';
 import { rememberRecent } from '../files/recent';
 import { recoveryStore, type RecoveryCopy } from '../files/recovery';
+import { examplePlay } from '../examples';
 import { importPlay } from '../import';
 import { today } from '../revisions';
 
@@ -69,6 +70,11 @@ export const usePlayStore = defineStore('play', () => {
 
   function newPlay() {
     load(newBlankPlay(), { name: null, handle: null, extras: {} });
+  }
+
+  /** Abre a peça de exemplo (Macbeth, em inglês), ainda sem arquivo: salvar pergunta onde. */
+  async function openExample() {
+    load(await examplePlay(), { name: null, handle: null, extras: {} });
   }
 
   /** No desktop, o arquivo aberto ou salvo entra nos recentes. */
@@ -315,6 +321,7 @@ export const usePlayStore = defineStore('play', () => {
     dirty,
     revision,
     newPlay,
+    openExample,
     open,
     openPath,
     importFrom,

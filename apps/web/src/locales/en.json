@@ -190,7 +190,10 @@
     "goTo": "Go to the text of note {number}"
   },
   "help": {
-    "label": "Help"
+    "label": "Help",
+    "manual": "Manual",
+    "guide": "Welcome guide",
+    "example": "Open sample play"
   },
   "about": {
     "open": "About Macbeth",
@@ -290,5 +293,35 @@
     "reveal": "Show the line",
     "progress": "{done} of {total} lines checked",
     "untitledScene": "Untitled scene"
+  },
+  "guide": {
+    "label": "Welcome guide",
+    "progress": "{step} of {total}",
+    "skip": "Skip",
+    "back": "Back",
+    "next": "Next",
+    "done": "Get started",
+    "steps": {
+      "editor": {
+        "title": "Welcome to Macbeth",
+        "text": "This is the sample play: the whole of Macbeth. Feel free to change it. In the text, Enter creates the next element (act, scene, stage direction, speech) and Tab moves from the character name to the speech. Formatting follows your typing."
+      },
+      "modes": {
+        "title": "Three modes",
+        "text": "Write is the text. Structure shows who speaks in each scene. Rehearse hides the lines of the character you pick, so you can run them from the cue."
+      },
+      "panel": {
+        "title": "The Play panel",
+        "text": "Title page, format, revisions, notes, characters and the play's dictionary live here."
+      },
+      "export": {
+        "title": "PDF",
+        "text": "Creates a print-ready PDF. If the play has cuts, you choose between the performance version and the director's copy."
+      },
+      "help": {
+        "title": "Help",
+        "text": "Shortcuts, the manual, this guide and the sample play are in this menu. To start your own play, click New."
+      }
+    }
   }
 }
