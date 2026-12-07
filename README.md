@@ -4,16 +4,40 @@ Editor de texto feito para o teatro: escrever, dirigir e ensaiar uma peça a par
 
 A peça é tratada como estrutura (atos, cenas, rubricas, falas e personagens), e não como texto corrido. A formatação acontece sozinha enquanto se digita.
 
-## Estado
+## O que já faz
 
-Em desenvolvimento. A primeira entrega cobre:
+- **Escrever:** editor estruturado, com Enter, Tab e atalhos no estilo Fountain; cadastro de personagens, com sugestão do nome e renomear em todo o texto; corretor ortográfico na língua da peça, com dicionário próprio de cada peça.
+- **Formatar:** "Em linha" (o padrão das edições brasileiras) ou "Centralizado" (o padrão em inglês), escolhida por peça.
+- **Dirigir:** cortes que podem ser desfeitos, notas pessoais na margem e revisões coloridas, que marcam o que mudou em cada rodada.
+- **Organizar:** sumário de atos e cenas e a tabela de quem fala em cada cena (modo Estrutura).
+- **Ensaiar:** o ator escolhe o personagem e passa o texto com as próprias falas ocultas ou só com as primeiras letras, a partir da deixa.
+- **Arquivos:** abrir e salvar `.mbth` (também com duplo clique), arquivos recentes, cópia de segurança do que não foi salvo e importação de `.docx`, `.odt` e Fountain.
+- **PDF:** folha de rosto, página de personagens, versão do espetáculo (sem os cortes) e cópia da direção (com os cortes riscados), com asterisco nas linhas revisadas.
+- **Interface:** visuais Papel (claro) e Coxia (escuro), em português, inglês e espanhol.
 
-- editor estruturado, com Enter, Tab e atalhos no estilo Fountain;
-- cadastro de personagens;
-- abrir e salvar arquivos `.mbth`;
-- exportação em PDF;
-- visuais Papel (claro) e Coxia (escuro);
-- formatações "Em linha" (o padrão das edições brasileiras) e "Centralizado" (o padrão em inglês), escolhidas por peça.
+## Próximos passos
+
+**Versão gratuita (no próprio computador)**
+
+- Excluir a revisão atual, para desfazer uma rodada começada por engano.
+- Localizar e substituir no texto (Ctrl+F e Ctrl+H).
+- Exportar a peça em Fountain, o formato de texto puro usado por outros editores.
+- Pontos de extensão, para que novos modos, painéis e itens de menu possam ser acrescentados sem mexer no núcleo.
+- Testar e ajustar as versões de Windows e macOS, que até agora só foram compiladas.
+- Assinar digitalmente os instaladores de Windows e macOS.
+
+**Mais adiante**
+
+Dependem de um servidor ou de um pacote à parte, e não fazem parte deste repositório.
+
+
+- Dobras de elenco: sugerir quais papéis um mesmo ator pode fazer.
+- Modo Palco: planta baixa com as marcações ligadas às deixas.
+- Importação de `.docx` com mais fidelidade.
+- Sincronização entre aparelhos e salvamento no Google Drive.
+- Colaboração em tempo real, com permissões (quem edita, quem comenta, quem só lê).
+- Notas da direção compartilhadas com o elenco.
+- Ensaiar no celular, com a peça distribuída pela produção ao elenco.
 
 ## Como instalar
 
