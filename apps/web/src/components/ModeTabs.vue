@@ -10,7 +10,7 @@ const { mode } = storeToRefs(useNavigation());
 
 <template>
   <TabsRoot v-model="mode" activation-mode="manual">
-    <TabsList class="modes" :aria-label="t('modes.label')">
+    <TabsList class="modes" data-guide="modes" :aria-label="t('modes.label')">
       <TabsTrigger class="mode" value="write">{{ t('modes.write') }}</TabsTrigger>
       <TabsTrigger class="mode" value="structure">{{ t('modes.structure') }}</TabsTrigger>
       <TabsTrigger class="mode" value="rehearse">{{ t('modes.rehearse') }}</TabsTrigger>

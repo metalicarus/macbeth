@@ -15,12 +15,14 @@ import PlayPanel from './components/PlayPanel.vue';
 import RehearseView from './components/RehearseView.vue';
 import ShortcutsDialog from './components/ShortcutsDialog.vue';
 import StructureView from './components/StructureView.vue';
+import WelcomeGuide from './components/WelcomeGuide.vue';
 import { guardUnsavedClose } from './files/close-guard';
 import { alertDialog, confirmDialog } from './files/dialogs';
 import { useNavigation } from './stores/navigation';
 import { usePlayStore } from './stores/play';
 import { usePreferences } from './stores/preferences';
 import { checkForUpdates } from './updates';
+import { isFirstRun, markWelcomed } from './welcome';
 
 const { t, locale } = useI18n();
 const store = usePlayStore();
@@ -42,14 +44,30 @@ onMounted(() =>
   ),
 );
 
+// Guia de boas-vindas: na primeira abertura e pelo menu "?".
+const guideOpen = ref(false);
+
+/** A peça de exemplo, pelo menu "?": pede confirmação antes de descartar alterações. */
+async function openExample() {
+  if (dirty.value && !(await confirmDialog(t('file.confirmDiscard')))) return;
+  await store.openExample();
+  mode.value = 'write';
+}
+
 // Na abertura: primeiro o trabalho que ficou sem salvar quando o app (ou o
-// computador) caiu; depois, se houver, a versão nova do app.
+// computador) caiu; na primeira vez, a peça de exemplo e o guia; depois, se
+// houver, a versão nova do app.
 onMounted(async () => {
   await store.checkRecovery((copy, recovered) => {
     const name = copy.fileName ?? (recovered.titlePage.title || t('app.untitled'));
     const time = new Intl.DateTimeFormat(locale.value, { dateStyle: 'short', timeStyle: 'short' }).format(new Date(copy.savedAt));
     return confirmDialog(t('recovery.ask', { name, time }), { ok: t('recovery.recover'), cancel: t('recovery.discard') });
   });
+  if (isFirstRun()) {
+    markWelcomed();
+    if (!dirty.value) await store.openExample();
+    guideOpen.value = true;
+  }
   await checkForUpdates({
     ask: (version) =>
       confirmDialog(t(dirty.value ? 'update.askUnsaved' : 'update.ask', { version }), { ok: t('update.install'), cancel: t('update.later') }),
@@ -90,20 +108,21 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
       <button type="button" class="panel-toggle" :aria-pressed="outlineOpen" @click="outlineOpen = !outlineOpen">
         {{ t('outline.toggle') }}
       </button>
-      <button type="button" class="panel-toggle" :aria-pressed="panelOpen" @click="panelOpen = !panelOpen">
+      <button type="button" class="panel-toggle" data-guide="panel" :aria-pressed="panelOpen" @click="panelOpen = !panelOpen">
         {{ t('panel.toggle') }}
       </button>
       <LanguageMenu />
-      <HelpMenu @shortcuts="shortcutsOpen = true" @about="aboutOpen = true" />
+      <HelpMenu @shortcuts="shortcutsOpen = true" @about="aboutOpen = true" @guide="guideOpen = true" @example="openExample" />
     </header>
     <ShortcutsDialog v-model:open="shortcutsOpen" />
     <AboutDialog v-model:open="aboutOpen" />
+    <WelcomeGuide v-model:open="guideOpen" />
     <div class="body" :style="{ gridTemplateColumns: columns }">
       <NoticeBar />
       <OutlinePane v-if="showOutline" />
       <div class="center">
         <!-- O editor fica montado na Estrutura, para preservar cursor e histórico. -->
-        <main v-show="mode === 'write'" class="desk">
+        <main v-show="mode === 'write'" class="desk" data-guide="editor">
           <PlayEditor />
         </main>
         <StructureView v-if="mode === 'structure'" />

@@ -190,7 +190,10 @@
     "goTo": "Ir até o trecho da nota {number}"
   },
   "help": {
-    "label": "Ajuda"
+    "label": "Ajuda",
+    "manual": "Manual",
+    "guide": "Guia de boas-vindas",
+    "example": "Abrir peça de exemplo"
   },
   "about": {
     "open": "Sobre o Macbeth",
@@ -290,5 +293,35 @@
     "reveal": "Mostrar a fala",
     "progress": "{done} de {total} falas conferidas",
     "untitledScene": "Cena sem título"
+  },
+  "guide": {
+    "label": "Guia de boas-vindas",
+    "progress": "{step} de {total}",
+    "skip": "Pular",
+    "back": "Voltar",
+    "next": "Próximo",
+    "done": "Começar",
+    "steps": {
+      "editor": {
+        "title": "Bem-vindo ao Macbeth",
+        "text": "Esta é a peça de exemplo: Macbeth inteira, em inglês. Mexa à vontade. No texto, Enter cria o próximo elemento (ato, cena, rubrica, fala) e Tab passa do nome do personagem para a fala. A formatação acompanha a digitação."
+      },
+      "modes": {
+        "title": "Três modos",
+        "text": "Escrever é o texto. Estrutura mostra quem fala em cada cena. Ensaiar esconde as falas do personagem que você escolher, para passar o texto a partir da deixa."
+      },
+      "panel": {
+        "title": "O painel Peça",
+        "text": "Folha de rosto, formatação, revisões, notas, personagens e o dicionário da peça ficam aqui."
+      },
+      "export": {
+        "title": "PDF",
+        "text": "Gera o PDF pronto para imprimir. Se a peça tiver cortes, você escolhe entre a versão do espetáculo e a cópia da direção."
+      },
+      "help": {
+        "title": "Ajuda",
+        "text": "Os atalhos, o manual, este guia e a peça de exemplo ficam neste menu. Para começar a sua peça, clique em Novo."
+      }
+    }
   }
 }
