@@ -225,7 +225,8 @@
       "suggestions": "Character suggestions",
       "editing": "Editing",
       "help": "Help",
-      "rehearse": "Rehearsing"
+      "rehearse": "Rehearsing",
+      "zoom": "Zoom"
     },
     "items": {
       "new": "New play",
@@ -254,7 +255,10 @@
       "cut": "Cuts the selected text or, with no selection, the whole line; again to restore it",
       "note": "New note on the line or stage direction where the cursor is",
       "shortcuts": "Shows these shortcuts",
-      "revealNext": "Shows your next line"
+      "revealNext": "Shows your next line",
+      "zoomIn": "Makes the text larger (Write and Rehearse)",
+      "zoomOut": "Makes the text smaller",
+      "zoomReset": "Puts the text back to 100%"
     },
     "keys": {
       "space": "Space"
@@ -323,5 +327,12 @@
         "text": "Shortcuts, the manual, this guide and the sample play are in this menu. To start your own play, click New."
       }
     }
+  },
+  "zoom": {
+    "label": "Zoom",
+    "in": "Zoom in",
+    "out": "Zoom out",
+    "reset": "Back to 100%",
+    "textSize": "Text size"
   }
 }

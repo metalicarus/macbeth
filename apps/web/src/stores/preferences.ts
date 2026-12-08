@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia';
 import { ref, watch } from 'vue';
 import { detectLocale, i18n, LOCALES, type Locale } from '../i18n';
+import { validZoom } from '../zoom';
 
 export type Look = 'papel' | 'coxia';
 
@@ -10,6 +11,7 @@ const OUTLINE_KEY = 'macbeth.outline';
 const CUTS_KEY = 'macbeth.cuts';
 const LANGUAGE_KEY = 'macbeth.language';
 const REHEARSAL_KEY = 'macbeth.rehearsal';
+const ZOOM_KEY = 'macbeth.zoom';
 
 /** Como quem ensaia prefere ver: as próprias falas, a deixa e o trecho. */
 export interface RehearsalSettings {
@@ -26,6 +28,21 @@ function initialRehearsal(): RehearsalSettings {
     return { ...DEFAULT_REHEARSAL, ...saved };
   } catch {
     return { ...DEFAULT_REHEARSAL };
+  }
+}
+
+/** Zoom da página no Escrever e do texto no Ensaiar (1 = 100%). */
+export interface ZoomSettings {
+  write: number;
+  rehearse: number;
+}
+
+function initialZoom(): ZoomSettings {
+  try {
+    const saved = JSON.parse(localStorage.getItem(ZOOM_KEY) ?? '{}') as Partial<Record<keyof ZoomSettings, unknown>>;
+    return { write: validZoom(saved.write), rehearse: validZoom(saved.rehearse) };
+  } catch {
+    return { write: 1, rehearse: 1 };
   }
 }
 
@@ -79,6 +96,7 @@ export const usePreferences = defineStore('preferences', () => {
   const showCuts = ref(initiallyOpen(CUTS_KEY));
   const language = ref<InterfaceLanguage>(initialLanguage());
   const rehearsal = ref<RehearsalSettings>(initialRehearsal());
+  const zoom = ref<ZoomSettings>(initialZoom());
 
   watch(
     look,
@@ -125,5 +143,17 @@ export const usePreferences = defineStore('preferences', () => {
     { deep: true },
   );
 
-  return { look, panelOpen, outlineOpen, showCuts, language, rehearsal };
+  watch(
+    zoom,
+    (settings) => {
+      try {
+        localStorage.setItem(ZOOM_KEY, JSON.stringify(settings));
+      } catch {
+        // A escolha vale só para esta sessão.
+      }
+    },
+    { deep: true },
+  );
+
+  return { look, panelOpen, outlineOpen, showCuts, language, rehearsal, zoom };
 });

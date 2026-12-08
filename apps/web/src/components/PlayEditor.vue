@@ -24,8 +24,10 @@ import { useEditorBridge } from '../stores/editor';
 import { useNavigation } from '../stores/navigation';
 import { usePlayStore } from '../stores/play';
 import { usePreferences } from '../stores/preferences';
+import { stepZoom, wheelZoom } from '../zoom';
 import CueSuggestList from './CueSuggestList.vue';
 import SpellMenu, { type SpellTarget } from './SpellMenu.vue';
+import ZoomControl from './ZoomControl.vue';
 
 const { t } = useI18n();
 const store = usePlayStore();
@@ -213,6 +215,10 @@ const placeholderVars = computed(() =>
   ),
 );
 
+/** Zoom da página: os tamanhos dela são multiplicados por `--zoom`. */
+const zoomVar = computed(() => ({ '--zoom': String(preferences.zoom.write) }));
+const onWheel = wheelZoom((direction) => (preferences.zoom.write = stepZoom(preferences.zoom.write, direction)));
+
 /** A cor da revisão atual, para as marcas do texto alterado. */
 const revisionColor = computed(() => {
   const revision = currentRevision(store.play);
@@ -233,18 +239,21 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="toolbar">
+  <div class="toolbar" :style="zoomVar">
     <!-- mousedown.prevent mantém a seleção do texto ao clicar no botão. -->
     <button type="button" :title="t('editor.toolbar.cutHint')" @mousedown.prevent @click="cut">
       {{ t('editor.toolbar.cut') }} <kbd>Ctrl+Shift+X</kbd>
     </button>
     <label><input v-model="preferences.showCuts" type="checkbox" /> {{ t('editor.toolbar.showCuts') }}</label>
+    <span class="spacer"></span>
+    <ZoomControl v-model="preferences.zoom.write" />
   </div>
   <div
     ref="page"
     class="page"
     :class="[`fmt-${playFormat(store.play)}`, { 'hide-cuts': !preferences.showCuts }]"
-    :style="[placeholderVars, revisionColor]"
+    :style="[placeholderVars, revisionColor, zoomVar]"
+    @wheel="onWheel"
   >
     <EditorContent :editor="editor" />
     <CueSuggestList v-if="editor && page && suggestion.open" :editor="editor" :state="suggestion" :container="page" />
@@ -260,7 +269,8 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   gap: 14px;
-  max-width: 640px;
+  /* Acompanha a página, mas não fica estreita demais para os botões. */
+  max-width: max(640px, calc(640px * var(--zoom)));
   margin: 0 auto;
   padding: 8px 2px;
   background: var(--desk);
@@ -292,17 +302,21 @@ onBeforeUnmount(() => {
   accent-color: var(--accent);
 }
 
+.toolbar .spacer {
+  flex: 1;
+}
+
 .page {
   position: relative;
   background: var(--page);
-  max-width: 640px;
-  min-height: 900px;
+  max-width: calc(640px * var(--zoom));
+  min-height: calc(900px * var(--zoom));
   margin: 6px auto 60px;
-  padding: 56px 64px 72px;
+  padding: calc(56px * var(--zoom)) calc(64px * var(--zoom)) calc(72px * var(--zoom));
   box-shadow:
     0 1px 3px rgb(0 0 0 / 12%),
     0 12px 32px -16px rgb(0 0 0 / 25%);
-  font: 400 14.5px/1.55 var(--font-script);
+  font: 400 calc(14.5px * var(--zoom)) / 1.55 var(--font-script);
   color: var(--ink);
 }
 
@@ -357,7 +371,8 @@ onBeforeUnmount(() => {
 
 .page :deep(.notepin) {
   position: absolute;
-  left: -46px;
+  /* Na margem esquerda, que cresce e encolhe com o zoom. */
+  left: calc(-46px * var(--zoom));
   top: 0;
   min-width: 22px;
   height: 22px;
@@ -383,7 +398,7 @@ onBeforeUnmount(() => {
 }
 
 .page :deep(.el) {
-  margin: 0 0 14px;
+  margin: 0 0 calc(14px * var(--zoom));
   font: inherit;
 }
 
@@ -392,13 +407,13 @@ onBeforeUnmount(() => {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  margin-bottom: 4px;
+  margin-bottom: calc(4px * var(--zoom));
 }
 
 .page :deep(.el-scene) {
   text-align: center;
   font-weight: 700;
-  margin-bottom: 18px;
+  margin-bottom: calc(18px * var(--zoom));
 }
 
 .page :deep(.el-direction) {

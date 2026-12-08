@@ -225,7 +225,8 @@
       "suggestions": "Sugestões de personagem",
       "editing": "Edição",
       "help": "Ajuda",
-      "rehearse": "Ensaiar"
+      "rehearse": "Ensaiar",
+      "zoom": "Zoom"
     },
     "items": {
       "new": "Nova peça",
@@ -254,7 +255,10 @@
       "cut": "Corta o trecho selecionado ou, sem seleção, a fala inteira; de novo, desfaz o corte",
       "note": "Nova nota na fala ou rubrica onde está o cursor",
       "shortcuts": "Mostra estes atalhos",
-      "revealNext": "Mostra a próxima fala sua"
+      "revealNext": "Mostra a próxima fala sua",
+      "zoomIn": "Aumenta o texto (Escrever e Ensaiar)",
+      "zoomOut": "Diminui o texto",
+      "zoomReset": "Volta o texto a 100%"
     },
     "keys": {
       "space": "Espaço"
@@ -323,5 +327,12 @@
         "text": "Os atalhos, o manual, este guia e a peça de exemplo ficam neste menu. Para começar a sua peça, clique em Novo."
       }
     }
+  },
+  "zoom": {
+    "label": "Zoom",
+    "in": "Aumentar",
+    "out": "Diminuir",
+    "reset": "Voltar a 100%",
+    "textSize": "Tamanho do texto"
   }
 }

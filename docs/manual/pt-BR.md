@@ -32,6 +32,8 @@ Para começar a sua peça, clique em **Novo** (Ctrl+N). A peça nova já vem com
 - **Página**, no centro: o texto da peça.
 - **Painel Peça**, à direita: folha de rosto, idioma e formatação, revisões, notas, personagens e o dicionário da peça.
 
+**Zoom.** Para ler maior ou ver mais texto de uma vez, use o controle **− 100% +** no alto da página, **Ctrl+=** e **Ctrl+−**, ou Ctrl + rodinha do mouse. Clique no número, ou aperte **Ctrl+0**, para voltar a 100%. O zoom vai de 50% a 200%, muda só a tela (o PDF continua igual) e fica guardado neste computador.
+
 ## Escrever
 
 A peça é feita de **elementos**: ato, cena, rubrica e fala. A fala tem três partes: o nome do personagem, o parentético opcional (como "baixo" ou "para Banquo") e o texto.
@@ -89,6 +91,8 @@ O modo **Estrutura** mostra uma tabela: um personagem por linha, uma cena por co
 
 No modo **Ensaiar**, escolha o personagem em **Estou ensaiando** e o trecho (uma cena ou a peça inteira). As suas falas aparecem **ocultas**, só com as **primeiras letras** ou **visíveis**. A deixa (o fim da fala anterior, ou a fala inteira) aparece destacada.
 
+Em **Tamanho do texto**, aumente ou diminua a letra do ensaio (também com Ctrl+= e Ctrl+−), independente do zoom do Escrever.
+
 Diga a sua fala e confira: clique nela ou aperte **Espaço** (ou Enter) para mostrá-la. O contador mostra quantas falas você já conferiu; **Recomeçar** volta ao início.
 
 ## Arquivos
@@ -132,5 +136,6 @@ O menu **?** → **Atalhos de teclado** (ou Ctrl+/ ou F1) mostra a lista complet
 | Ctrl+Z / Ctrl+Shift+Z | Desfazer / Refazer |
 | Ctrl+Shift+X | Cortar ou descortar |
 | Ctrl+Alt+M | Nova nota |
+| Ctrl+= / Ctrl+− / Ctrl+0 | Aumenta / diminui / volta a 100% o zoom |
 | Espaço | No ensaio, mostra a próxima fala sua |
 | Ctrl+/ ou F1 | Atalhos de teclado |

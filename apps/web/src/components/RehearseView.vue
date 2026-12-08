@@ -5,10 +5,15 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n';
 import { usePlayStore } from '../stores/play';
 import { usePreferences } from '../stores/preferences';
+import { stepZoom, wheelZoom } from '../zoom';
+import ZoomControl from './ZoomControl.vue';
 
 const { t } = useI18n();
 const store = usePlayStore();
-const { rehearsal: settings } = storeToRefs(usePreferences());
+const { rehearsal: settings, zoom } = storeToRefs(usePreferences());
+
+/** Tamanho do texto do ensaio: o celular fica do mesmo tamanho, a letra cresce dentro dele. */
+const onWheel = wheelZoom((direction) => (zoom.value.rehearse = stepZoom(zoom.value.rehearse, direction)));
 
 type SpeechLine = Extract<RehearsalLine, { kind: 'speech' }>;
 
@@ -173,6 +178,11 @@ const heading = computed(() => {
           </div>
         </fieldset>
 
+        <fieldset class="field">
+          <legend>{{ t('zoom.textSize') }}</legend>
+          <ZoomControl v-model="zoom.rehearse" />
+        </fieldset>
+
         <button type="button" class="restart" @click="restart">{{ t('rehearse.restart') }}</button>
         <p class="hint">{{ t('rehearse.hint') }}</p>
       </template>
@@ -185,7 +195,7 @@ const heading = computed(() => {
           <small>{{ cast.find((c) => c.id === characterId)?.name }}</small>
         </header>
 
-        <div ref="scriptView" class="script-view" tabindex="-1">
+        <div ref="scriptView" class="script-view" tabindex="-1" :style="{ '--zoom': String(zoom.rehearse) }" @wheel="onWheel">
           <template v-for="line in lines" :key="line.id">
             <h3 v-if="line.kind === 'scene' && settings.scope === 'play'" class="scene">
               {{ sceneLabel(line) }}
@@ -354,12 +364,12 @@ select {
   display: grid;
   gap: 12px;
   align-content: start;
-  font: 400 14px/1.5 var(--font-script);
+  font: 400 calc(14px * var(--zoom)) / 1.5 var(--font-script);
 }
 
 .scene {
   margin: 8px 0 0;
-  font: 700 13px/1.3 var(--font-script);
+  font: 700 0.93em/1.3 var(--font-script);
   text-align: center;
 }
 
@@ -367,7 +377,7 @@ select {
   margin: 0;
   font-style: italic;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 0.93em;
 }
 
 .line {
@@ -382,7 +392,7 @@ select {
   align-items: center;
   gap: 6px;
   font-weight: 700;
-  font-size: 12.5px;
+  font-size: 0.9em;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -396,7 +406,7 @@ select {
 .paren {
   font-style: italic;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 0.93em;
 }
 
 .text {
@@ -424,7 +434,7 @@ select {
 
 .mine small {
   color: var(--accent);
-  font: 600 10.5px/1 var(--font-label);
+  font: 600 0.75em/1 var(--font-label);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }

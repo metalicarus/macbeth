@@ -32,6 +32,8 @@ Para empezar tu obra, haz clic en **Nuevo** (Ctrl+N). La obra nueva ya trae un a
 - **Página**, en el centro: el texto de la obra.
 - **Panel Obra**, a la derecha: portada, idioma y formato, revisiones, notas, personajes y el diccionario de la obra.
 
+**Zoom.** Para leer más grande o ver más texto a la vez, usa el control **− 100% +** sobre la página, **Ctrl+=** y **Ctrl+−**, o Ctrl + rueda del ratón. Haz clic en el número, o pulsa **Ctrl+0**, para volver al 100%. El zoom va del 50% al 200%, solo cambia la pantalla (el PDF sigue igual) y se guarda en este ordenador.
+
 ## Escribir
 
 La obra está hecha de **elementos**: acto, escena, acotación y parlamento. El parlamento tiene tres partes: el nombre del personaje, la acotación breve opcional (como "aparte" o "a Banquo") y el texto.
@@ -89,6 +91,8 @@ El modo **Estructura** muestra una tabla: un personaje por fila, una escena por 
 
 En el modo **Ensayar**, elige el personaje en **Estoy ensayando** y el fragmento (una escena o la obra entera). Tus parlamentos aparecen **Ocultos**, solo con las **Primeras letras** o **Visibles**. El pie (el final del parlamento anterior, o el parlamento entero) aparece destacado.
 
+En **Tamaño del texto**, amplía o reduce la letra del ensayo (también con Ctrl+= y Ctrl+−), independiente del zoom de Escribir.
+
 Di tu parlamento y compruébalo: haz clic en él o pulsa **Espacio** (o Enter) para mostrarlo. El contador indica cuántos parlamentos ya comprobaste; **Empezar de nuevo** vuelve al principio.
 
 ## Archivos
@@ -132,5 +136,6 @@ El menú **?** → **Atajos de teclado** (o Ctrl+/ o F1) muestra la lista comple
 | Ctrl+Z / Ctrl+Shift+Z | Deshacer / Rehacer |
 | Ctrl+Shift+X | Cortar o deshacer el corte |
 | Ctrl+Alt+M | Nueva nota |
+| Ctrl+= / Ctrl+− / Ctrl+0 | Amplía / reduce / vuelve al 100% |
 | Espacio | En el ensayo, muestra tu siguiente parlamento |
 | Ctrl+/ o F1 | Atajos de teclado |
