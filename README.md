@@ -13,7 +13,7 @@ A peça é tratada como estrutura (atos, cenas, rubricas, falas e personagens), 
 - **Ensaiar:** o ator escolhe o personagem e passa o texto com as próprias falas ocultas ou só com as primeiras letras, a partir da deixa.
 - **Arquivos:** abrir e salvar `.mbth` (também com duplo clique), arquivos recentes, cópia de segurança do que não foi salvo e importação de `.docx`, `.odt` e Fountain.
 - **PDF:** folha de rosto, página de personagens, versão do espetáculo (sem os cortes) e cópia da direção (com os cortes riscados), com asterisco nas linhas revisadas.
-- **Interface:** visuais Papel (claro) e Coxia (escuro), em português, inglês e espanhol, com guia de boas-vindas, peça de exemplo e manual.
+- **Interface:** visuais Papel (claro) e Coxia (escuro), em português, inglês e espanhol, com guia de boas-vindas, peça de exemplo e [manual](https://metalicarus.github.io/macbeth/manual/).
 
 ## Próximos passos
 
@@ -66,7 +66,7 @@ Depois de instalado, o Macbeth se atualiza sozinho: ao abrir, ele avisa quando h
 2. Clique em **Novo** para começar a sua peça. No texto, Enter cria o próximo elemento (ato, cena, rubrica, fala) e Tab passa do nome do personagem para a fala.
 3. Salve como `.mbth` e exporte o PDF quando quiser.
 
-O manual completo está em [docs/manual](docs/manual/pt-BR.md) (também em [inglês](docs/manual/en.md) e [espanhol](docs/manual/es.md)). Dentro do app, ele abre pelo menu **?**.
+O manual completo está no [site do Macbeth](https://metalicarus.github.io/macbeth/manual/) (também em [inglês](https://metalicarus.github.io/macbeth/en/manual/) e [espanhol](https://metalicarus.github.io/macbeth/es/manual/)). Dentro do app, ele abre pelo menu **?**.
 
 ## Estrutura do repositório
 
