@@ -53,7 +53,12 @@
     "directorSuffix": "direção",
     "recent": "Abertos recentemente",
     "clearRecent": "Limpar a lista",
-    "menu": "Arquivo"
+    "menu": "Arquivo",
+    "saving": "salvando…",
+    "saveMenu": "Mais opções de salvar",
+    "autoSave": "Salvar automaticamente",
+    "autoSaveHint": "Grava no arquivo sozinho, logo depois que você para de digitar",
+    "autosaveFailed": "Não foi possível salvar sozinho no arquivo ({detail}). Use Salvar."
   },
   "recovery": {
     "ask": "O Macbeth fechou sem salvar “{name}”. Há uma cópia de segurança de {time}. Quer recuperá-la?",

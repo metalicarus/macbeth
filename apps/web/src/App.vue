@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia';
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AboutDialog from './components/AboutDialog.vue';
 import FileActions from './components/FileActions.vue';
@@ -32,6 +32,13 @@ const { play, fileName, dirty } = storeToRefs(store);
 const preferences = usePreferences();
 const layout = useLayout();
 const { mode } = storeToRefs(useNavigation());
+
+// Salvamento automático: a escolha fica nas preferências; quem grava é o store da peça.
+watch(
+  () => preferences.autoSave,
+  (on) => (store.autoSave = on),
+  { immediate: true },
+);
 
 // O Sumário só faz sentido junto do texto; na Estrutura a tabela ocupa o lugar.
 const showOutline = computed(() => layout.outlineShown && mode.value === 'write');
@@ -125,7 +132,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
       <span class="brand">Macbeth</span>
       <span class="file">
         {{ fileName ?? (play.titlePage.title || t('app.untitled')) }}
-        <span v-if="fileName || dirty" class="status" :class="{ dirty }">● {{ dirty ? t('file.unsaved') : t('file.saved') }}</span>
+        <span v-if="store.saving" class="status dirty">● {{ t('file.saving') }}</span>
+        <span v-else-if="fileName || dirty" class="status" :class="{ dirty }">● {{ dirty ? t('file.unsaved') : t('file.saved') }}</span>
       </span>
       <span class="spacer"></span>
       <ModeTabs />
@@ -196,11 +204,11 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
 
 /*
  * Janela estreita, em dois degraus (as larguras estão também em media.ts).
- * Até 1200 px: Novo, Abrir e Importar viram o menu Arquivo e os espaços
+ * Até 1260 px: Novo, Abrir e Importar viram o menu Arquivo e os espaços
  * diminuem. Até 1040 px: a barra quebra em duas linhas; em cima a marca, o
  * arquivo e os modos, embaixo os botões, com os de visualização à direita.
  */
-@media (max-width: 1200px) {
+@media (max-width: 1260px) {
   .topbar {
     gap: 10px;
   }
