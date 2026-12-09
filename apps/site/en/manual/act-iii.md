@@ -32,3 +32,4 @@ Blue, pink, yellow, green, goldenrod, buff, salmon, cherry.
 - Only the current revision is marked. When you start the next one, the previous marks leave the text and it stays in the history.
 - Undoing a change removes its mark.
 - Cuts and notes don't count as changes.
+- Started a revision by mistake? Click the **×** next to the current revision to delete it. The text stays as it is; the previous revision becomes the current one again, with its marks, and what changed in the deleted one now counts as a change of the previous one.

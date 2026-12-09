@@ -120,8 +120,6 @@ export interface Play {
   format?: PlayFormat;
   /** Rodadas de revisão, da primeira à atual (revisions.ts). */
   revisions?: Revision[];
-  /** Como a peça estava quando a revisão atual começou. */
-  revisionBase?: RevisionBase;
 }
 
 /**
@@ -136,10 +134,16 @@ export interface Revision {
   color: RevisionColor;
   /** Dia em que a revisão começou (AAAA-MM-DD). */
   date: string;
+  /**
+   * Como a peça estava quando a revisão começou. Cada revisão guarda o seu:
+   * excluída a atual, a anterior volta com as marcas dela. Sem ele, a
+   * revisão não marca nada.
+   */
+  base?: RevisionBase;
 }
 
 /**
- * O que cada parte da peça tinha no começo da revisão atual, pelo id: o
+ * O que cada parte da peça tinha no começo de uma revisão, pelo id: o
  * texto de falas e rubricas, o personagem e o parentético das falas, o
  * título (e o lugar) de atos e cenas.
  */

@@ -165,12 +165,13 @@ describe('revisões no arquivo', () => {
   it('guarda as revisões e o texto do começo da atual', () => {
     const play = startRevision(samplePlay(), '2026-12-10');
     const read = readMbth(writeMbth({ play, extras: {} })).play;
-    expect(read.revisions).toEqual([{ color: 'blue', date: '2026-12-10' }]);
-    expect(read.revisionBase).toEqual(play.revisionBase);
+    expect(read.revisions).toEqual(play.revisions);
+    expect(read.revisions![0]!.base).toBeDefined();
   });
 
   it('recusa revisão sem data ou texto que não é texto', () => {
     expect(() => readMbth(zipWithPlay({ ...samplePlay(), revisions: [{ color: 'blue' }] }))).toThrow('revisions[0].date');
-    expect(() => readMbth(zipWithPlay({ ...samplePlay(), revisionBase: { x: { text: 1 } } }))).toThrow('revisionBase.x.text');
+    const bad = { ...samplePlay(), revisions: [{ color: 'blue', date: '2026-12-10', base: { x: { text: 1 } } }] };
+    expect(() => readMbth(zipWithPlay(bad))).toThrow('revisions[0].base.x.text');
   });
 });

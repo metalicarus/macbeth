@@ -127,7 +127,12 @@
       "buff": "Buff",
       "salmon": "Salmon",
       "cherry": "Cherry"
-    }
+    },
+    "delete": "Delete",
+    "deleteLabel": "Delete the {color} revision",
+    "confirmDelete": "Delete the {color} revision? The text stays as it is; only its marks and its entry go away. {after}",
+    "afterPrevious": "The {color} revision becomes the current one again, with its marks.",
+    "afterNone": "The play will have no revisions."
   },
   "dictionary": {
     "title": "Play dictionary",
