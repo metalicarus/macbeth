@@ -1,0 +1,116 @@
+/*
+ * As duas caras do app. Coxia (o palco escuro, a luz de serviço âmbar) veste a
+ * página inicial; Papel (a cópia de trabalho, o lápis azul) veste o manual.
+ * Os valores vêm de apps/web/src/styles/base.css.
+ */
+:root {
+  --font-display: 'Young Serif', Georgia, serif;
+  --font-label: 'IBM Plex Sans Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --font-script: 'Courier Prime', 'Courier New', monospace;
+
+  /* Cores de personagem (CHARACTER_COLORS em packages/core). */
+  --c-red: #d64541;
+  --c-blue: #2f80ed;
+  --c-green: #27ae60;
+  --c-yellow: #e2b100;
+  --c-magenta: #c2409b;
+  --c-orange: #e07b2a;
+  --c-teal: #1aa6b7;
+  --c-violet: #7b5bd6;
+
+  --cut: #b3261e;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.coxia {
+  color-scheme: dark;
+  --chrome: #0c0e13;
+  --pane: #12151c;
+  --page: #1a1d26;
+  --ink: #dadde6;
+  --muted: #858ba1;
+  --line: #262a35;
+  --accent: #f2a93b;
+  --accent-ink: #1a1206;
+  --accent-soft: #3a2b12;
+  --desk: #08090d;
+}
+
+.papel {
+  color-scheme: light;
+  --chrome: #e8eaef;
+  --pane: #f2f3f6;
+  --page: #ffffff;
+  --ink: #1c1e26;
+  --muted: #697083;
+  --line: #d4d7df;
+  --accent: #2b3cc9;
+  --accent-ink: #ffffff;
+  --accent-soft: #e2e6fc;
+  --desk: #dbdee5;
+  --pencil: #2b3cc9;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #08090d;
+  color: #dadde6;
+  font: 400 17px/1.6 var(--font-script);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent, #f2a93b);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Rótulos com cara de ingresso e de programa de teatro. */
+.rotulo {
+  font: 600 0.72rem/1.2 var(--font-label);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* Quem pediu menos movimento vê tudo parado. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

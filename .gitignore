@@ -20,3 +20,6 @@ playwright-report/
 
 # Gerado a cada dev e build (scripts/licenses.mjs)
 apps/web/public/licenses.txt
+
+# Site (VitePress)
+apps/site/.vitepress/cache/

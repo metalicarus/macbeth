@@ -1,0 +1,21 @@
+{
+  "name": "@macbeth/site",
+  "version": "1.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev",
+    "build": "vitepress build",
+    "preview": "vitepress preview"
+  },
+  "dependencies": {
+    "@fontsource/courier-prime": "^5.3.0",
+    "@fontsource/ibm-plex-sans-condensed": "^5.3.0",
+    "@fontsource/young-serif": "^5.3.0",
+    "vue": "^3.5.44"
+  },
+  "devDependencies": {
+    "vitepress": "1.6.4"
+  }
+}
