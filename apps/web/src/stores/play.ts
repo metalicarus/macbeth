@@ -7,6 +7,7 @@ import {
   readMbth,
   removeCharacter as removeFromCast,
   removeFromDictionary,
+  deleteRevision as dropRevision,
   startRevision as beginRevision,
   renameCharacter as renameInCast,
   setCharacterColor as recolorInCast,
@@ -315,6 +316,12 @@ export const usePlayStore = defineStore('play', () => {
     change(beginRevision(play.value, today()));
   }
 
+  /** Exclui a revisão atual; o texto fica como está e a anterior volta a ser a atual. */
+  function deleteRevision() {
+    const next = dropRevision(play.value);
+    if (next !== play.value) change(next);
+  }
+
   return {
     play,
     fileName,
@@ -337,6 +344,7 @@ export const usePlayStore = defineStore('play', () => {
     addDictionaryWord,
     removeDictionaryWord,
     startRevision,
+    deleteRevision,
     checkRecovery,
     clearBackup,
     /** Grava a cópia de segurança agora (antes de atualizar o app, por exemplo). */

@@ -13,6 +13,17 @@ const store = usePlayStore();
 const revisions = computed(() => [...(store.play.revisions ?? [])].reverse());
 const next = computed(() => revisionColorName(nextRevisionColor(store.play)));
 
+/** Só a revisão atual pode ser excluída; antes, a pessoa confirma o que acontece. */
+async function remove() {
+  const revisions = store.play.revisions ?? [];
+  const current = revisions.at(-1);
+  if (!current) return;
+  const previous = revisions.at(-2);
+  const after = previous ? t('revisions.afterPrevious', { color: revisionColorName(previous.color) }) : t('revisions.afterNone');
+  if (!(await confirmDialog(t('revisions.confirmDelete', { color: revisionColorName(current.color), after })))) return;
+  store.deleteRevision();
+}
+
 /** Com uma revisão em andamento, confirma: as marcas dela saem do texto. */
 async function start() {
   if (currentRevision(store.play) && !(await confirmDialog(t('revisions.confirmStart', { color: next.value })))) return;
@@ -33,6 +44,16 @@ async function start() {
         <span class="swatch" :style="{ '--swatch': `var(--rev-${revision.color}, 128 128 128)` }" />
         <span>{{ revisionLabel(revision) }}</span>
         <small v-if="i === 0">{{ t('revisions.current') }}</small>
+        <button
+          v-if="i === 0"
+          type="button"
+          class="remove"
+          :aria-label="t('revisions.deleteLabel', { color: revisionColorName(revision.color) })"
+          :title="t('revisions.deleteLabel', { color: revisionColorName(revision.color) })"
+          @click="remove"
+        >
+          ×
+        </button>
       </li>
     </ol>
     <p v-else class="hint">{{ t('revisions.none') }}</p>
@@ -121,6 +142,17 @@ li small {
   border-radius: 50%;
   background: rgb(var(--swatch));
   flex: none;
+}
+
+.remove {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1;
+  padding: 0 3px;
+}
+
+.remove:hover {
+  color: var(--cut);
 }
 
 .start {

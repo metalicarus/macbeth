@@ -127,7 +127,12 @@
       "buff": "bege",
       "salmon": "salmão",
       "cherry": "cereja"
-    }
+    },
+    "delete": "Excluir",
+    "deleteLabel": "Excluir a revisão {color}",
+    "confirmDelete": "Excluir a revisão {color}? O texto fica como está; somem só as marcas e o registro dela. {after}",
+    "afterPrevious": "A revisão {color} volta a ser a atual, com as marcas dela.",
+    "afterNone": "A peça fica sem revisões."
   },
   "dictionary": {
     "title": "Dicionário da peça",

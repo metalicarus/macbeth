@@ -127,7 +127,12 @@
       "buff": "beige",
       "salmon": "salmón",
       "cherry": "cereza"
-    }
+    },
+    "delete": "Eliminar",
+    "deleteLabel": "Eliminar la revisión {color}",
+    "confirmDelete": "¿Eliminar la revisión {color}? El texto queda como está; solo desaparecen sus marcas y su registro. {after}",
+    "afterPrevious": "La revisión {color} vuelve a ser la actual, con sus marcas.",
+    "afterNone": "La obra queda sin revisiones."
   },
   "dictionary": {
     "title": "Diccionario de la obra",
