@@ -5,7 +5,8 @@
   "look": {
     "label": "Look",
     "papel": "Paper",
-    "coxia": "Wings"
+    "coxia": "Wings",
+    "switch": "Switch to {look}"
   },
   "editor": {
     "placeholder": {
@@ -51,7 +52,8 @@
     "exportDirectorHint": "With the cuts struck through (Ctrl+Shift+P)",
     "directorSuffix": "director",
     "recent": "Recently opened",
-    "clearRecent": "Clear the list"
+    "clearRecent": "Clear the list",
+    "menu": "File"
   },
   "recovery": {
     "ask": "Macbeth closed without saving “{name}”. There is a backup copy from {time}. Do you want to recover it?",

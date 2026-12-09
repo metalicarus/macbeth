@@ -5,7 +5,8 @@
   "look": {
     "label": "Visual",
     "papel": "Papel",
-    "coxia": "Coxia"
+    "coxia": "Coxia",
+    "switch": "Mudar para {look}"
   },
   "editor": {
     "placeholder": {
@@ -51,7 +52,8 @@
     "exportDirectorHint": "Com os cortes riscados (Ctrl+Shift+P)",
     "directorSuffix": "direção",
     "recent": "Abertos recentemente",
-    "clearRecent": "Limpar a lista"
+    "clearRecent": "Limpar a lista",
+    "menu": "Arquivo"
   },
   "recovery": {
     "ask": "O Macbeth fechou sem salvar “{name}”. Há uma cópia de segurança de {time}. Quer recuperá-la?",

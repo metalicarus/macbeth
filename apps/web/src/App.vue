@@ -18,6 +18,7 @@ import StructureView from './components/StructureView.vue';
 import WelcomeGuide from './components/WelcomeGuide.vue';
 import { guardUnsavedClose } from './files/close-guard';
 import { alertDialog, confirmDialog } from './files/dialogs';
+import { useLayout } from './stores/layout';
 import { useNavigation } from './stores/navigation';
 import { usePlayStore } from './stores/play';
 import { usePreferences } from './stores/preferences';
@@ -29,14 +30,18 @@ const { t, locale } = useI18n();
 const store = usePlayStore();
 const { play, fileName, dirty } = storeToRefs(store);
 const preferences = usePreferences();
-const { panelOpen, outlineOpen } = storeToRefs(preferences);
+const layout = useLayout();
 const { mode } = storeToRefs(useNavigation());
 
 // O Sumário só faz sentido junto do texto; na Estrutura a tabela ocupa o lugar.
-const showOutline = computed(() => outlineOpen.value && mode.value === 'write');
+const showOutline = computed(() => layout.outlineShown && mode.value === 'write');
+// Em janela estreita, os painéis são gavetas por cima do texto (stores/layout.ts), fora da grade.
 const columns = computed(() =>
-  [showOutline.value ? '220px' : '', 'minmax(0, 1fr)', panelOpen.value ? '280px' : ''].filter(Boolean).join(' '),
+  layout.narrow
+    ? 'minmax(0, 1fr)'
+    : [showOutline.value ? '220px' : '', 'minmax(0, 1fr)', layout.panelShown ? '280px' : ''].filter(Boolean).join(' '),
 );
+const drawerOpen = computed(() => layout.narrow && (showOutline.value || layout.panelShown));
 
 onMounted(() =>
   guardUnsavedClose(
@@ -96,6 +101,10 @@ function zoomKey(event: KeyboardEvent): boolean {
 }
 
 function onKeydown(event: KeyboardEvent) {
+  if (event.key === 'Escape' && drawerOpen.value) {
+    layout.closeDrawer();
+    return;
+  }
   if (zoomKey(event)) {
     event.preventDefault();
     return;
@@ -120,13 +129,15 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
       </span>
       <span class="spacer"></span>
       <ModeTabs />
-      <span class="spacer"></span>
+      <!-- Em janela estreita, a barra quebra aqui e os botões vão para a segunda linha. -->
+      <span class="row-break" aria-hidden="true"></span>
+      <span class="spacer after-modes"></span>
       <FileActions />
-      <LookToggle />
-      <button type="button" class="panel-toggle" :aria-pressed="outlineOpen" @click="outlineOpen = !outlineOpen">
+      <LookToggle class="view-start" />
+      <button type="button" class="panel-toggle" :aria-pressed="showOutline" @click="layout.toggleOutline()">
         {{ t('outline.toggle') }}
       </button>
-      <button type="button" class="panel-toggle" data-guide="panel" :aria-pressed="panelOpen" @click="panelOpen = !panelOpen">
+      <button type="button" class="panel-toggle" data-guide="panel" :aria-pressed="layout.panelShown" @click="layout.togglePanel()">
         {{ t('panel.toggle') }}
       </button>
       <LanguageMenu />
@@ -137,7 +148,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
     <WelcomeGuide v-model:open="guideOpen" />
     <div class="body" :style="{ gridTemplateColumns: columns }">
       <NoticeBar />
-      <OutlinePane v-if="showOutline" />
+      <OutlinePane v-if="showOutline" :class="{ drawer: layout.narrow, 'drawer-left': layout.narrow }" />
       <div class="center">
         <!-- O editor fica montado na Estrutura, para preservar cursor e histórico. -->
         <main v-show="mode === 'write'" class="desk" data-guide="editor">
@@ -146,7 +157,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
         <StructureView v-if="mode === 'structure'" />
         <RehearseView v-if="mode === 'rehearse'" />
       </div>
-      <PlayPanel v-if="panelOpen" />
+      <!-- Gaveta aberta: um clique fora dela (no texto escurecido) a fecha. -->
+      <div v-if="drawerOpen" class="scrim" @click="layout.closeDrawer()"></div>
+      <PlayPanel v-if="layout.panelShown" :class="{ drawer: layout.narrow, 'drawer-right': layout.narrow }" />
     </div>
   </div>
 </template>
@@ -167,13 +180,51 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
   min-width: 0;
 }
 
-/* Quando falta espaço, só o nome do arquivo encolhe. */
+/* Quando falta espaço, só o nome do arquivo encolhe, até um mínimo. */
 .topbar > * {
   flex-shrink: 0;
 }
 
 .topbar > .file {
   flex-shrink: 1;
+  min-width: 90px;
+}
+
+.row-break {
+  display: none;
+}
+
+/*
+ * Janela estreita, em dois degraus (as larguras estão também em media.ts).
+ * Até 1200 px: Novo, Abrir e Importar viram o menu Arquivo e os espaços
+ * diminuem. Até 1040 px: a barra quebra em duas linhas; em cima a marca, o
+ * arquivo e os modos, embaixo os botões, com os de visualização à direita.
+ */
+@media (max-width: 1200px) {
+  .topbar {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 1040px) {
+  .topbar {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
+  .row-break {
+    display: block;
+    flex-basis: 100%;
+    height: 0;
+  }
+
+  .after-modes {
+    display: none;
+  }
+
+  .view-start {
+    margin-left: auto;
+  }
 }
 
 .brand {
@@ -225,6 +276,31 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
   position: relative;
   display: grid;
   min-height: 0;
+}
+
+/* Janela estreita: Sumário e Peça abrem por cima do texto, sem espremê-lo. */
+.drawer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 20;
+  width: min(300px, 85vw);
+  box-shadow: 0 0 40px -8px rgb(0 0 0 / 40%);
+}
+
+.drawer-left {
+  left: 0;
+}
+
+.drawer-right {
+  right: 0;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 19;
+  background: rgb(0 0 0 / 25%);
 }
 
 .center {

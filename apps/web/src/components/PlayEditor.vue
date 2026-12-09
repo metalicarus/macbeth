@@ -23,6 +23,7 @@ import { wordsIn } from '../spell/words';
 import { useEditorBridge } from '../stores/editor';
 import { useNavigation } from '../stores/navigation';
 import { usePlayStore } from '../stores/play';
+import { useLayout } from '../stores/layout';
 import { usePreferences } from '../stores/preferences';
 import { stepZoom, wheelZoom } from '../zoom';
 import CueSuggestList from './CueSuggestList.vue';
@@ -33,6 +34,7 @@ const { t } = useI18n();
 const store = usePlayStore();
 const navigation = useNavigation();
 const preferences = usePreferences();
+const layout = useLayout();
 const bridge = useEditorBridge();
 const page = ref<HTMLElement>();
 const suggestion = shallowRef<CueSuggestState>({ open: false, items: [], index: 0, from: 0 });
@@ -48,7 +50,7 @@ const PLACEHOLDER_KEYS: Record<string, string> = {
 
 /** Abre o painel na nota indicada (alfinete clicado ou nota recém-criada). */
 function showNote(id: string) {
-  preferences.panelOpen = true;
+  layout.showPanel();
   bridge.focusedNote = id;
 }
 

@@ -149,6 +149,13 @@ button {
   white-space: nowrap;
 }
 
+/* Item com o atalho à direita (menu Arquivo da barra estreita). */
+.popup-menu-item.shortcut {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 16px;
+}
+
 .popup-menu-item small {
   font-size: 11.5px;
   font-weight: 400;
