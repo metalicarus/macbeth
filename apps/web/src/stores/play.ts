@@ -32,6 +32,7 @@ import { recoveryStore, type RecoveryCopy } from '../files/recovery';
 import { examplePlay } from '../examples';
 import { importPlay } from '../import';
 import { today } from '../revisions';
+import { useNotice } from './notice';
 
 /** Peça nova, escrita na língua da interface. */
 function newBlankPlay(): Play {
@@ -40,6 +41,7 @@ function newBlankPlay(): Play {
 
 /** A peça aberta e o arquivo de onde ela veio. O editor escreve aqui a cada alteração. */
 export const usePlayStore = defineStore('play', () => {
+  const notice = useNotice();
   const play = shallowRef<Play>(newBlankPlay());
   const fileName = ref<string | null>(null);
   /** Há alterações desde a última vez que a peça foi aberta ou salva. */
@@ -67,6 +69,8 @@ export const usePlayStore = defineStore('play', () => {
     extras = file.extras;
     dirty.value = false;
     revision.value++;
+    // Outra peça: a gravação automática pendente era da anterior.
+    clearTimeout(autosaveTimer);
   }
 
   function newPlay() {
@@ -124,21 +128,85 @@ export const usePlayStore = defineStore('play', () => {
     return summarizePlay(imported);
   }
 
+  /*
+   * Gravações no arquivo, do Salvar e do salvamento automático, uma de cada
+   * vez: uma gravação atrasada nunca passa por cima de outra mais nova.
+   */
+  let saveQueue: Promise<unknown> = Promise.resolve();
+  function queued<T>(task: () => Promise<T>): Promise<T> {
+    const run = saveQueue.then(task, task);
+    saveQueue = run.catch(() => undefined);
+    return run;
+  }
+
+  /** Uma gravação em andamento (o indicador mostra "salvando…"). */
+  const saving = ref(false);
+
+  /** Grava a peça como está agora; se nada mudou enquanto gravava, ela fica salva. */
+  async function writeTo(target: FileHandle | null, name: string): Promise<boolean> {
+    const snapshot = play.value;
+    saving.value = true;
+    try {
+      const saved = await fileProvider().save(writeMbth({ play: snapshot, extras }), target, name);
+      if (!saved) return false;
+      fileName.value = saved.name;
+      handle = saved.handle;
+      remember(saved);
+      if (play.value === snapshot) dirty.value = false;
+      return true;
+    } finally {
+      saving.value = false;
+    }
+  }
+
   /**
    * Salva no arquivo aberto ou, se não houver (ou `as` for true), pergunta onde.
    * `untitled` é o nome usado quando a peça ainda não tem título.
    */
-  async function save(untitled: string, as = false): Promise<boolean> {
-    const bytes = writeMbth({ play: play.value, extras });
-    const name = fileName.value ?? suggestedFileName(play.value.titlePage.title || untitled);
-    const saved = await fileProvider().save(bytes, as ? null : handle, name);
-    if (!saved) return false;
-    fileName.value = saved.name;
-    handle = saved.handle;
-    remember(saved);
-    dirty.value = false;
-    return true;
+  function save(untitled: string, as = false): Promise<boolean> {
+    return queued(() => {
+      const name = fileName.value ?? suggestedFileName(play.value.titlePage.title || untitled);
+      return writeTo(as ? null : handle, name);
+    });
   }
+
+  /*
+   * Salvamento automático: com a opção ligada e a peça já ligada a um
+   * arquivo, grava nele 3 s depois da última alteração. Peça nova, ainda sem
+   * arquivo, espera o primeiro Salvar; até lá, fica só a cópia de segurança.
+   * Se a gravação falhar, um aviso aparece uma vez, até a próxima dar certo.
+   * Quem liga e desliga é o App, conforme a preferência salva.
+   */
+  const AUTOSAVE_DELAY = 3_000;
+  const autoSave = ref(false);
+  let autosaveTimer: ReturnType<typeof setTimeout> | undefined;
+  let autosaveWarned = false;
+
+  function autosave() {
+    autosaveTimer = undefined;
+    return queued(async () => {
+      if (!dirty.value || handle === null || !autoSave.value) return;
+      try {
+        await writeTo(handle, fileName.value ?? suggestedFileName(play.value.titlePage.title || 'Macbeth'));
+        autosaveWarned = false;
+      } catch (error) {
+        if (autosaveWarned) return;
+        autosaveWarned = true;
+        notice.show(i18n.global.t('file.autosaveFailed', { detail: error instanceof Error ? error.message : String(error) }));
+      }
+    });
+  }
+
+  /*
+   * Só alterações de quem escreve disparam a gravação: abrir um arquivo ou
+   * recuperar a cópia de segurança não grava nada sozinho no arquivo.
+   */
+  function scheduleAutosave() {
+    clearTimeout(autosaveTimer);
+    if (dirty.value && handle !== null && autoSave.value) autosaveTimer = setTimeout(() => void autosave(), AUTOSAVE_DELAY);
+  }
+
+  watch(autoSave, scheduleAutosave);
 
   function applyDoc(doc: JSONContent) {
     let next = docToPlay(doc, play.value);
@@ -159,11 +227,13 @@ export const usePlayStore = defineStore('play', () => {
 
     play.value = next;
     dirty.value = true;
+    scheduleAutosave();
   }
 
   function change(next: Play) {
     play.value = next;
     dirty.value = true;
+    scheduleAutosave();
   }
 
   /*
@@ -326,6 +396,8 @@ export const usePlayStore = defineStore('play', () => {
     play,
     fileName,
     dirty,
+    saving,
+    autoSave,
     revision,
     newPlay,
     openExample,

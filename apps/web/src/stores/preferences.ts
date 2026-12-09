@@ -12,6 +12,7 @@ const CUTS_KEY = 'macbeth.cuts';
 const LANGUAGE_KEY = 'macbeth.language';
 const REHEARSAL_KEY = 'macbeth.rehearsal';
 const ZOOM_KEY = 'macbeth.zoom';
+const AUTOSAVE_KEY = 'macbeth.autosave';
 
 /** Como quem ensaia prefere ver: as próprias falas, a deixa e o trecho. */
 export interface RehearsalSettings {
@@ -69,7 +70,7 @@ function initialLook(): Look {
   return matchMedia('(prefers-color-scheme: dark)').matches ? 'coxia' : 'papel';
 }
 
-/** Painéis laterais começam abertos; a escolha de fechar fica salva. */
+/** Opções que começam ligadas (painéis laterais, cortes, salvar sozinho); a escolha de desligar fica salva. */
 function initiallyOpen(key: string): boolean {
   try {
     return localStorage.getItem(key) !== 'closed';
@@ -97,6 +98,8 @@ export const usePreferences = defineStore('preferences', () => {
   const language = ref<InterfaceLanguage>(initialLanguage());
   const rehearsal = ref<RehearsalSettings>(initialRehearsal());
   const zoom = ref<ZoomSettings>(initialZoom());
+  /** Grava sozinho no arquivo da peça (stores/play.ts). Ligado por padrão. */
+  const autoSave = ref(initiallyOpen(AUTOSAVE_KEY));
 
   watch(
     look,
@@ -155,5 +158,7 @@ export const usePreferences = defineStore('preferences', () => {
     { deep: true },
   );
 
-  return { look, panelOpen, outlineOpen, showCuts, language, rehearsal, zoom };
+  watch(autoSave, (on) => remember(AUTOSAVE_KEY, on));
+
+  return { look, panelOpen, outlineOpen, showCuts, language, rehearsal, zoom, autoSave };
 });
