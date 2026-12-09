@@ -9,7 +9,12 @@ import '@fontsource/ibm-plex-sans-condensed/600.css';
 import './styles/base.css';
 import './styles/caderno.css';
 import Layout from './Layout.vue';
+import Captura from './components/Captura.vue';
 
 export default {
   Layout,
+  enhanceApp({ app }) {
+    // <Captura> fica disponível em qualquer .md do manual.
+    app.component('Captura', Captura);
+  },
 } satisfies Theme;
