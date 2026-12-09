@@ -31,16 +31,16 @@ const gridColors = ['var(--c-red)', 'var(--c-blue)', 'var(--c-green)', 'var(--c-
       <div class="miniatura" aria-hidden="true">
         <template v-if="cue.key === 'escrever'">
           <div class="mini-pagina">
-            <span class="m-ato">ATO I</span>
-            <span class="m-rub">(Trovões.)</span>
-            <span><b>BRUXA</b> — Quando nos vemos<i class="cursor" /></span>
+            <span class="m-ato">{{ s.mini.act }}</span>
+            <span class="m-rub">({{ s.mini.direction }})</span>
+            <span><b>{{ s.mini.who }}</b> — {{ s.mini.line }}<i class="cursor" /></span>
           </div>
           <span class="tecla">Enter</span><span class="tecla">Tab</span>
         </template>
 
         <template v-else-if="cue.key === 'dirigir'">
           <div class="mini-pagina revisada">
-            <span><b>MACBETH</b> — <s>Se fosse feito quando é feito,</s> seria bom que fosse feito depressa.</span>
+            <span><b>{{ s.mini.cutWho }}</b> — <s>{{ s.mini.cut }}</s> {{ s.mini.kept }}</span>
             <span class="alfinete">1</span>
           </div>
         </template>
@@ -55,14 +55,14 @@ const gridColors = ['var(--c-red)', 'var(--c-blue)', 'var(--c-green)', 'var(--c-
 
         <template v-else-if="cue.key === 'ensaiar'">
           <div class="mini-pagina">
-            <span class="m-deixa">… esfregando as mãos.</span>
-            <span><b>LADY M.</b> — S__, m_____ m______!</span>
+            <span class="m-deixa">{{ s.mini.cueLine }}</span>
+            <span><b>{{ s.mini.rehearseWho }}</b> — {{ s.mini.letters }}</span>
           </div>
         </template>
 
         <template v-else-if="cue.key === 'pdf'">
           <div class="folhas">
-            <i /><i /><i class="rosto"><b>MACBETH</b><small>uma tragédia</small></i>
+            <i /><i /><i class="rosto"><b>MACBETH</b><small>{{ s.mini.subtitle }}</small></i>
           </div>
         </template>
 
@@ -158,8 +158,13 @@ const gridColors = ['var(--c-red)', 'var(--c-blue)', 'var(--c-green)', 'var(--c-
   transform: rotate(-0.8deg);
 }
 
+.mini-pagina b {
+  text-transform: uppercase;
+}
+
 .m-ato {
   text-align: center;
+  text-transform: uppercase;
   font-weight: 700;
   letter-spacing: 0.1em;
 }
