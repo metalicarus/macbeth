@@ -31,6 +31,7 @@ watch(() => route.path, () => (programaAberto.value = false));
       <span class="rotulo livro">{{ s.manual.book }}</span>
       <nav class="rotulo">
         <button
+          v-if="!frontmatter.programa"
           class="abre-programa"
           type="button"
           :aria-expanded="programaAberto"
@@ -44,8 +45,8 @@ watch(() => route.path, () => (programaAberto.value = false));
       </nav>
     </header>
 
-    <div class="mesa">
-      <aside id="programa-lateral" class="lateral" :class="{ aberto: programaAberto }">
+    <div class="mesa" :class="{ capa: frontmatter.programa }">
+      <aside v-if="!frontmatter.programa" id="programa-lateral" class="lateral" :class="{ aberto: programaAberto }">
         <Programa />
       </aside>
 
@@ -63,9 +64,15 @@ watch(() => route.path, () => (programaAberto.value = false));
           <h1>{{ entry.title }}</h1>
         </header>
 
-        <Programa v-if="frontmatter.programa" grande class="capa" />
+        <header v-else-if="frontmatter.programa" class="titulo">
+          <Fita class="x" forma="x" :cor="cor" />
+          <p class="rotulo numeral">{{ s.manual.book }}</p>
+          <h1>{{ frontmatter.title }}</h1>
+        </header>
 
         <Content class="texto" />
+
+        <Programa v-if="frontmatter.programa" grande class="programa-capa" />
 
         <nav v-if="previous || next" class="virar">
           <a v-if="previous" class="antes" :href="withBase(previous.link)">
@@ -266,8 +273,14 @@ watch(() => route.path, () => (programaAberto.value = false));
   letter-spacing: -0.02em;
 }
 
-.capa {
-  margin-bottom: 40px;
+.programa-capa {
+  margin-top: 48px;
+}
+
+/* Na capa do manual, só a folha, no centro da mesa. */
+.mesa.capa {
+  grid-template-columns: minmax(0, 980px);
+  justify-content: center;
 }
 
 /* ---------- Virar a folha ---------- */
