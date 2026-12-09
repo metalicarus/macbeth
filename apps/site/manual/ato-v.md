@@ -10,7 +10,8 @@ Guardar a peça, trazer de outros programas e imprimir.
 - **Salvar** (<kbd>Ctrl</kbd>+<kbd>S</kbd>) grava a peça num arquivo `.mbth`. **Salvar como** (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>) grava com outro nome.
 - **Abrir** (<kbd>Ctrl</kbd>+<kbd>O</kbd>) abre um `.mbth`. No computador, também dá para abrir com duplo clique no arquivo. A setinha ao lado de **Abrir** mostra os **arquivos recentes**.
 - **Importar** (<kbd>Ctrl</kbd>+<kbd>I</kbd>) traz uma peça de `.docx` (Word), `.odt` (LibreOffice) ou Fountain. O Macbeth tenta reconhecer atos, cenas, personagens e falas; confira o resultado e salve como `.mbth`.
-- **Cópia de segurança:** enquanto há alterações não salvas, o Macbeth guarda uma cópia a cada poucos segundos. Se o app ou o computador cair, ele oferece recuperar o trabalho na próxima abertura. O seu arquivo não é tocado.
+- **Salvar automaticamente:** depois que a peça tem arquivo (salva uma vez), o Macbeth grava nele sozinho, 3 segundos depois que você para de digitar. Ao lado do nome aparece "salvando…" e depois "salvo". Para desligar, use a setinha ao lado de **Salvar**. Uma peça nova, ainda sem arquivo, espera o primeiro **Salvar**.
+- **Cópia de segurança:** enquanto há alterações não salvas, o Macbeth guarda uma cópia a cada poucos segundos. Se o app ou o computador cair, ele oferece recuperar o trabalho na próxima abertura. Essa cópia não mexe no seu arquivo.
 
 O arquivo `.mbth` guarda tudo: texto, personagens, cortes, notas, revisões e o dicionário da peça.
 
