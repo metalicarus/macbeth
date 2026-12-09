@@ -7,6 +7,9 @@ import {
   DropdownMenuPortal,
   DropdownMenuRoot,
   DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from 'reka-ui';
 import { computed, onBeforeUnmount, onMounted } from 'vue';
@@ -16,6 +19,7 @@ import { alertDialog, confirmDialog } from '../files/dialogs';
 import { clearRecent, forgetRecent, recentFiles } from '../files/recent';
 import { onOpenRequests } from '../files/requests';
 import { ImportError } from '../import';
+import { COMPACT_BAR, useMediaQuery } from '../media';
 import { scriptFonts } from '../print/fonts';
 import { playToPdf } from '../print/pdf';
 import { revisionLabel } from '../revisions';
@@ -62,6 +66,9 @@ const openPath = (path: string) =>
   });
 
 const canOpenPath = Boolean(fileProvider().openPath);
+
+/** Janela estreita: Novo, Abrir (com os recentes) e Importar ficam no menu Arquivo. */
+const compact = useMediaQuery(COMPACT_BAR);
 
 /** Pasta do arquivo, para distinguir dois recentes com o mesmo nome. */
 const folderOf = (path: string) => path.slice(0, path.length - baseName(path).length - 1);
@@ -129,8 +136,51 @@ onBeforeUnmount(() => stopRequests?.());
 
 <template>
   <div class="actions">
-    <button type="button" :title="`${t('file.new')} (Ctrl+N)`" @click="newPlay">{{ t('file.new') }}</button>
-    <span class="split">
+    <DropdownMenuRoot v-if="compact">
+      <DropdownMenuTrigger as-child>
+        <button type="button">{{ t('file.menu') }} ▾</button>
+      </DropdownMenuTrigger>
+      <DropdownMenuPortal>
+        <DropdownMenuContent class="popup-menu" align="start" :side-offset="6">
+          <DropdownMenuItem class="popup-menu-item shortcut" @select="newPlay">
+            <span>{{ t('file.new') }}</span>
+            <small>Ctrl+N</small>
+          </DropdownMenuItem>
+          <DropdownMenuItem class="popup-menu-item shortcut" @select="open">
+            <span>{{ t('file.open') }}</span>
+            <small>Ctrl+O</small>
+          </DropdownMenuItem>
+          <DropdownMenuSub v-if="canOpenPath && recentFiles.length">
+            <DropdownMenuSubTrigger class="popup-menu-item shortcut">
+              <span>{{ t('file.recent') }}</span>
+              <small>▸</small>
+            </DropdownMenuSubTrigger>
+            <DropdownMenuPortal>
+              <DropdownMenuSubContent class="popup-menu recent-menu" :side-offset="4">
+                <DropdownMenuItem
+                  v-for="file in recentFiles"
+                  :key="file.path"
+                  class="popup-menu-item"
+                  :title="file.path"
+                  @select="openPath(file.path)"
+                >
+                  <span>{{ file.name }}</span>
+                  <small>{{ folderOf(file.path) }}</small>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator class="popup-menu-separator" />
+                <DropdownMenuItem class="popup-menu-item" @select="clearRecent()">{{ t('file.clearRecent') }}</DropdownMenuItem>
+              </DropdownMenuSubContent>
+            </DropdownMenuPortal>
+          </DropdownMenuSub>
+          <DropdownMenuItem class="popup-menu-item shortcut" @select="importFile">
+            <span>{{ t('import.button') }} .docx, .odt, Fountain</span>
+            <small>Ctrl+I</small>
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenuPortal>
+    </DropdownMenuRoot>
+    <button v-if="!compact" type="button" :title="`${t('file.new')} (Ctrl+N)`" @click="newPlay">{{ t('file.new') }}</button>
+    <span v-if="!compact" class="split">
       <button type="button" :title="`${t('file.open')} (Ctrl+O)`" @click="open">{{ t('file.open') }}</button>
       <DropdownMenuRoot v-if="canOpenPath && recentFiles.length">
         <DropdownMenuTrigger as-child>
@@ -149,7 +199,7 @@ onBeforeUnmount(() => stopRequests?.());
         </DropdownMenuPortal>
       </DropdownMenuRoot>
     </span>
-    <button type="button" :title="`${t('import.button')} .docx, .odt, Fountain (Ctrl+I)`" @click="importFile">
+    <button v-if="!compact" type="button" :title="`${t('import.button')} .docx, .odt, Fountain (Ctrl+I)`" @click="importFile">
       {{ t('import.button') }}
     </button>
     <DropdownMenuRoot v-if="hasCuts">

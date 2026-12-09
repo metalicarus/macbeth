@@ -5,7 +5,8 @@
   "look": {
     "label": "Aspecto",
     "papel": "Papel",
-    "coxia": "Bambalinas"
+    "coxia": "Bambalinas",
+    "switch": "Cambiar a {look}"
   },
   "editor": {
     "placeholder": {
@@ -51,7 +52,8 @@
     "exportDirectorHint": "Con los cortes tachados (Ctrl+Shift+P)",
     "directorSuffix": "dirección",
     "recent": "Abiertos recientemente",
-    "clearRecent": "Vaciar la lista"
+    "clearRecent": "Vaciar la lista",
+    "menu": "Archivo"
   },
   "recovery": {
     "ask": "Macbeth se cerró sin guardar «{name}». Hay una copia de seguridad de {time}. ¿Quieres recuperarla?",

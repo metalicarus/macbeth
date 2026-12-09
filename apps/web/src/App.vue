@@ -120,9 +120,11 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
       </span>
       <span class="spacer"></span>
       <ModeTabs />
-      <span class="spacer"></span>
+      <!-- Em janela estreita, a barra quebra aqui e os botões vão para a segunda linha. -->
+      <span class="row-break" aria-hidden="true"></span>
+      <span class="spacer after-modes"></span>
       <FileActions />
-      <LookToggle />
+      <LookToggle class="view-start" />
       <button type="button" class="panel-toggle" :aria-pressed="outlineOpen" @click="outlineOpen = !outlineOpen">
         {{ t('outline.toggle') }}
       </button>
@@ -167,13 +169,51 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
   min-width: 0;
 }
 
-/* Quando falta espaço, só o nome do arquivo encolhe. */
+/* Quando falta espaço, só o nome do arquivo encolhe, até um mínimo. */
 .topbar > * {
   flex-shrink: 0;
 }
 
 .topbar > .file {
   flex-shrink: 1;
+  min-width: 90px;
+}
+
+.row-break {
+  display: none;
+}
+
+/*
+ * Janela estreita, em dois degraus (as larguras estão também em media.ts).
+ * Até 1200 px: Novo, Abrir e Importar viram o menu Arquivo e os espaços
+ * diminuem. Até 1040 px: a barra quebra em duas linhas; em cima a marca, o
+ * arquivo e os modos, embaixo os botões, com os de visualização à direita.
+ */
+@media (max-width: 1200px) {
+  .topbar {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 1040px) {
+  .topbar {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
+  .row-break {
+    display: block;
+    flex-basis: 100%;
+    height: 0;
+  }
+
+  .after-modes {
+    display: none;
+  }
+
+  .view-start {
+    margin-left: auto;
+  }
 }
 
 .brand {
