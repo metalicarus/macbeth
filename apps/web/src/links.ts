@@ -13,7 +13,9 @@ export async function openLink(url: string): Promise<void> {
   }
 }
 
-/** O manual no GitHub, na língua da interface. */
+const SITE = 'https://metalicarus.github.io/macbeth/';
+
+/** O manual no site do projeto, na língua da interface (português na raiz). */
 export function manualUrl(locale: string): string {
-  return `https://github.com/metalicarus/macbeth/blob/main/docs/manual/${locale}.md`;
+  return locale === 'en' || locale === 'es' ? `${SITE}${locale}/manual/` : `${SITE}manual/`;
 }
