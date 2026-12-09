@@ -8,18 +8,17 @@ A peça é tratada como estrutura (atos, cenas, rubricas, falas e personagens), 
 
 - **Escrever:** editor estruturado, com Enter, Tab e atalhos no estilo Fountain; cadastro de personagens, com sugestão do nome e renomear em todo o texto; corretor ortográfico na língua da peça, com dicionário próprio de cada peça.
 - **Formatar:** "Em linha" (o padrão das edições brasileiras) ou "Centralizado" (o padrão em inglês), escolhida por peça.
-- **Dirigir:** cortes que podem ser desfeitos, notas pessoais na margem e revisões coloridas, que marcam o que mudou em cada rodada.
+- **Dirigir:** cortes que podem ser desfeitos, notas pessoais na margem e revisões coloridas, que marcam o que mudou em cada rodada (e podem ser excluídas, se começadas por engano).
 - **Organizar:** sumário de atos e cenas e a tabela de quem fala em cada cena (modo Estrutura).
 - **Ensaiar:** o ator escolhe o personagem e passa o texto com as próprias falas ocultas ou só com as primeiras letras, a partir da deixa.
-- **Arquivos:** abrir e salvar `.mbth` (também com duplo clique), arquivos recentes, cópia de segurança do que não foi salvo e importação de `.docx`, `.odt` e Fountain.
+- **Arquivos:** abrir e salvar `.mbth` (também com duplo clique), salvamento automático, arquivos recentes, cópia de segurança do que não foi salvo e importação de `.docx`, `.odt` e Fountain.
 - **PDF:** folha de rosto, página de personagens, versão do espetáculo (sem os cortes) e cópia da direção (com os cortes riscados), com asterisco nas linhas revisadas.
-- **Interface:** visuais Papel (claro) e Coxia (escuro), em português, inglês e espanhol, com guia de boas-vindas, peça de exemplo e [manual](https://metalicarus.github.io/macbeth/manual/).
+- **Interface:** visuais Papel (claro) e Coxia (escuro), em português, inglês e espanhol, com zoom no texto, guia de boas-vindas, peça de exemplo e [manual](https://metalicarus.github.io/macbeth/manual/).
 
 ## Próximos passos
 
 **Versão gratuita (no próprio computador)**
 
-- Excluir a revisão atual, para desfazer uma rodada começada por engano.
 - Localizar e substituir no texto (Ctrl+F e Ctrl+H).
 - Exportar a peça em Fountain, o formato de texto puro usado por outros editores.
 - Pontos de extensão, para que novos modos, painéis e itens de menu possam ser acrescentados sem mexer no núcleo.
@@ -29,7 +28,6 @@ A peça é tratada como estrutura (atos, cenas, rubricas, falas e personagens), 
 **Mais adiante**
 
 Dependem de um servidor ou de um pacote à parte, e não fazem parte deste repositório.
-
 
 - Dobras de elenco: sugerir quais papéis um mesmo ator pode fazer.
 - Modo Palco: planta baixa com as marcações ligadas às deixas.
