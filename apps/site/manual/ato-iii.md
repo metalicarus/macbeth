@@ -32,3 +32,4 @@ Azul, rosa, amarela, verde, dourada, bege, salmão, cereja.
 - Só a revisão atual fica marcada. Ao começar a próxima, as marcas da anterior saem do texto e ela fica no histórico.
 - Desfazer uma mudança tira a marca dela.
 - Cortes e notas não contam como mudança.
+- Começou uma revisão por engano? Clique no **×** ao lado da revisão atual para excluí-la. O texto fica como está; a revisão anterior volta a ser a atual, com as marcas dela, e o que mudou na excluída passa a contar como mudança da anterior.

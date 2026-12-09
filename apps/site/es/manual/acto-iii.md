@@ -32,3 +32,4 @@ Azul, rosa, amarilla, verde, dorada, beige, salmón, cereza.
 - Solo se marca la revisión actual. Al empezar la siguiente, las marcas de la anterior salen del texto y queda en el historial.
 - Deshacer un cambio quita su marca.
 - Los cortes y las notas no cuentan como cambios.
+- ¿Empezaste una revisión por error? Haz clic en la **×** junto a la revisión actual para eliminarla. El texto queda como está; la revisión anterior vuelve a ser la actual, con sus marcas, y lo que cambió en la eliminada pasa a contar como cambio de la anterior.
