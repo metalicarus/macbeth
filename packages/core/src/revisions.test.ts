@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { addCharacter } from './characters';
 import { newId } from './ids';
 import { createPlay, type Play, type Speech } from './model';
-import { changedRanges, currentRevision, elementChanges, headingChanged, nextRevisionColor, startRevision } from './revisions';
+import { changedRanges, currentRevision, deleteRevision, elementChanges, headingChanged, nextRevisionColor, startRevision } from './revisions';
 
 /** Os trechos marcados, como texto, para os testes ficarem legíveis. */
 function marked(before: string, after: string): string[] {
@@ -103,5 +103,41 @@ describe('elementChanges e headingChanged', () => {
     revised = { ...revised, acts: [{ ...act, scenes: [{ ...act.scenes[0]!, elements: [edited] }] }] };
     expect(elementChanges(revised, edited)).not.toBeNull();
     expect(elementChanges(startRevision(revised, '2026-12-20'), edited)).toBeNull();
+  });
+});
+
+describe('deleteRevision', () => {
+  /** A peça com o texto da fala trocado. */
+  function edit(play: Play, text: string): Play {
+    const act = play.acts[0]!;
+    const scene = act.scenes[0]!;
+    return { ...play, acts: [{ ...act, scenes: [{ ...scene, elements: [{ ...(scene.elements[0] as Speech), text }] }] }] };
+  }
+  const speechOf = (play: Play) => play.acts[0]!.scenes[0]!.elements[0]!;
+
+  it('sem revisão, não muda nada', () => {
+    const { play } = sample();
+    expect(deleteRevision(play)).toBe(play);
+  });
+
+  it('excluir a única revisão tira as marcas e mantém o texto', () => {
+    const revised = edit(startRevision(sample().play, '2026-12-10'), 'Dia muito feio.');
+    const deleted = deleteRevision(revised);
+    expect(deleted.revisions).toBeUndefined();
+    expect(speechOf(deleted).text).toBe('Dia muito feio.');
+    expect(elementChanges(deleted, speechOf(deleted))).toBeNull();
+  });
+
+  it('a anterior volta a ser a atual, com as marcas dela e as da excluída', () => {
+    let play = edit(startRevision(sample().play, '2026-12-10'), 'Dia muito feio.');
+    play = edit(startRevision(play, '2026-12-20'), 'Dia muito feio e belo.');
+    // Na rosa: "feio." virou "feio e belo.".
+    expect(elementChanges(play, speechOf(play))?.text).toEqual([{ from: 10, to: 22 }]);
+
+    const deleted = deleteRevision(play);
+    expect(currentRevision(deleted)?.color).toBe('blue');
+    expect(nextRevisionColor(deleted)).toBe('pink');
+    // Comparado com o começo da azul: "muito" (da azul) e "feio e belo." (da rosa excluída), num trecho só.
+    expect(elementChanges(deleted, speechOf(deleted))?.text).toEqual([{ from: 4, to: 22 }]);
   });
 });

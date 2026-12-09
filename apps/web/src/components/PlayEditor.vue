@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { currentRevision, playFormat, playLanguage, suggestCharacters } from '@macbeth/core';
+import { currentRevision, playFormat, playLanguage, revisionBase, suggestCharacters } from '@macbeth/core';
 import { Placeholder } from '@tiptap/extensions/placeholder';
 import { UndoRedo } from '@tiptap/extensions/undo-redo';
 import { EditorState } from '@tiptap/pm/state';
@@ -85,7 +85,7 @@ const editor = useEditor({
     CutCommand,
     NotePins.configure({ onOpen: showNote }),
     RevisionMarks.configure({
-      base: () => store.play.revisionBase,
+      base: () => revisionBase(store.play),
       characterName: (id) => store.play.characters.find((c) => c.id === id)?.name,
     }),
     SpellCheck.configure({
@@ -199,7 +199,7 @@ watch(
 
 // Revisão nova (ou outro arquivo): as marcas passam a comparar com outro texto.
 watch(
-  () => store.play.revisionBase,
+  () => revisionBase(store.play),
   () => {
     if (editor.value) redrawRevisionMarks(editor.value.view);
   },

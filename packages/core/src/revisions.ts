@@ -2,15 +2,21 @@ import { REVISION_COLORS, type Act, type Play, type Revision, type RevisionBase,
 
 /*
  * Revisões coloridas. "Nova revisão" guarda como a peça está naquele momento
- * (`revisionBase`) e dá à rodada a próxima cor da sequência. O que mudou
- * desde então não é registrado a cada tecla: é calculado comparando o texto
- * atual com o guardado. Assim, desfazer uma mudança tira a marca dela.
+ * (o `base` da revisão) e dá à rodada a próxima cor da sequência. O que
+ * mudou desde então não é registrado a cada tecla: é calculado comparando o
+ * texto atual com o guardado. Assim, desfazer uma mudança tira a marca dela.
  *
- * Só a revisão atual é marcada; as anteriores ficam no histórico.
+ * Só a revisão atual é marcada; as anteriores ficam no histórico. Excluir a
+ * atual devolve as marcas à anterior, que guardou o próprio começo.
  */
 
 export function currentRevision(play: Play): Revision | null {
   return play.revisions?.at(-1) ?? null;
+}
+
+/** Como a peça estava no começo da revisão atual; sem revisão, `undefined`. */
+export function revisionBase(play: Play): RevisionBase | undefined {
+  return currentRevision(play)?.base;
 }
 
 /** A cor da próxima revisão: segue a sequência e recomeça depois da última. */
@@ -37,8 +43,20 @@ function snapshot(play: Play): RevisionBase {
 
 /** Começa uma rodada de revisão no dia `date` (AAAA-MM-DD). */
 export function startRevision(play: Play, date: string): Play {
-  const revision: Revision = { color: nextRevisionColor(play), date };
-  return { ...play, revisions: [...(play.revisions ?? []), revision], revisionBase: snapshot(play) };
+  const revision: Revision = { color: nextRevisionColor(play), date, base: snapshot(play) };
+  return { ...play, revisions: [...(play.revisions ?? []), revision] };
+}
+
+/**
+ * Exclui a revisão atual. O texto fica como está; a anterior volta a ser a
+ * atual, e o que mudou na excluída passa a contar como mudança dela.
+ */
+export function deleteRevision(play: Play): Play {
+  const revisions = play.revisions ?? [];
+  if (revisions.length === 0) return play;
+  if (revisions.length > 1) return { ...play, revisions: revisions.slice(0, -1) };
+  const { revisions: _, ...rest } = play;
+  return rest;
 }
 
 /*
@@ -143,8 +161,9 @@ export interface ElementChanges {
 }
 
 export function elementChanges(play: Play, element: SceneElement): ElementChanges | null {
-  if (!play.revisionBase) return null;
-  const before = play.revisionBase[element.id];
+  const base = revisionBase(play);
+  if (!base) return null;
+  const before = base[element.id];
   if (!before) return { added: true, head: true, text: element.text ? [{ from: 0, to: element.text.length }] : [] };
 
   const head =
@@ -156,8 +175,9 @@ export function elementChanges(play: Play, element: SceneElement): ElementChange
 
 /** O título (ou o lugar) do ato ou da cena mudou na revisão atual, ou ele é novo. */
 export function headingChanged(play: Play, heading: Act | Scene): boolean {
-  if (!play.revisionBase) return false;
-  const before = play.revisionBase[heading.id];
+  const base = revisionBase(play);
+  if (!base) return false;
+  const before = base[heading.id];
   if (!before) return true;
   return before.title !== heading.title || (before.place ?? '') !== (('place' in heading && heading.place) || '');
 }

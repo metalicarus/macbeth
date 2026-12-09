@@ -134,15 +134,15 @@ export function validatePlay(data: unknown): Play {
   if (play.revisions !== undefined) {
     arr(play.revisions, 'peça.revisions').forEach((item, i) => {
       const revision = obj(item, `peça.revisions[${i}]`);
-      str(revision, 'color', `peça.revisions[${i}]`);
-      str(revision, 'date', `peça.revisions[${i}]`);
+      const path = `peça.revisions[${i}]`;
+      str(revision, 'color', path);
+      str(revision, 'date', path);
+      if (revision.base === undefined) return;
+      for (const [id, item] of Object.entries(obj(revision.base, `${path}.base`))) {
+        const entry = obj(item, `${path}.base.${id}`);
+        for (const key of ['text', 'characterId', 'parenthetical', 'title', 'place']) str(entry, key, `${path}.base.${id}`, true);
+      }
     });
-  }
-  if (play.revisionBase !== undefined) {
-    for (const [id, item] of Object.entries(obj(play.revisionBase, 'peça.revisionBase'))) {
-      const entry = obj(item, `peça.revisionBase.${id}`);
-      for (const key of ['text', 'characterId', 'parenthetical', 'title', 'place']) str(entry, key, `peça.revisionBase.${id}`, true);
-    }
   }
 
   const characterIds = new Set<string>();

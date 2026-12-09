@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { addCharacter, createPlay, newId, startRevision, type Play, type RevisionBase } from '@macbeth/core';
+import { addCharacter, createPlay, newId, revisionBase, startRevision, type Play, type RevisionBase } from '@macbeth/core';
 import { Editor } from '@tiptap/core';
 import { afterEach, describe, expect, it } from 'vitest';
 import { docToPlay, playToDoc } from './convert';
@@ -52,7 +52,7 @@ describe('RevisionMarks', () => {
 
   it('marca o texto alterado e o elemento, e desmarca ao voltar ao original', () => {
     const play = startRevision(samplePlay(), '2026-12-10');
-    open(play, { current: play.revisionBase });
+    open(play, { current: revisionBase(play) });
     expect(revised()).toBe(0);
 
     replace('tão', 'muito');
@@ -66,7 +66,7 @@ describe('RevisionMarks', () => {
 
   it('marca personagem trocado e parentético novo', () => {
     const play = startRevision(samplePlay(), '2026-12-10');
-    open(play, { current: play.revisionBase });
+    open(play, { current: revisionBase(play) });
     replace('Macbeth', 'Banquo');
     expect(marked()).toEqual(['Banquo']);
     expect(revised()).toBe(1);
@@ -74,7 +74,7 @@ describe('RevisionMarks', () => {
 
   it('elemento novo é marcado inteiro', () => {
     const play = startRevision(samplePlay(), '2026-12-10');
-    open(play, { current: play.revisionBase });
+    open(play, { current: revisionBase(play) });
     const end = editor.state.doc.content.size;
     editor.view.dispatch(editor.state.tr.insert(end, editor.schema.nodes.direction!.create({ id: newId() }, editor.schema.text('Sai.'))));
     expect(marked()).toEqual(['Sai.']);
@@ -83,12 +83,12 @@ describe('RevisionMarks', () => {
 
   it('começar outra revisão apaga as marcas da anterior', () => {
     const play = startRevision(samplePlay(), '2026-12-10');
-    const base = { current: play.revisionBase };
+    const base = { current: revisionBase(play) };
     open(play, base);
     replace('tão', 'muito');
     expect(revised()).toBe(1);
 
-    base.current = startRevision(docToPlay(editor.getJSON(), play), '2026-12-20').revisionBase;
+    base.current = revisionBase(startRevision(docToPlay(editor.getJSON(), play), '2026-12-20'));
     redrawRevisionMarks(editor.view);
     expect(revised()).toBe(0);
   });
