@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { MbthError } from '@macbeth/core';
 import {
+  DropdownMenuCheckboxItem,
   DropdownMenuContent,
+  DropdownMenuItemIndicator,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuPortal,
@@ -25,9 +27,11 @@ import { playToPdf } from '../print/pdf';
 import { revisionLabel } from '../revisions';
 import { useNotice } from '../stores/notice';
 import { usePlayStore } from '../stores/play';
+import { usePreferences } from '../stores/preferences';
 
 const { t } = useI18n();
 const store = usePlayStore();
+const preferences = usePreferences();
 const notice = useNotice();
 
 async function discardChanges(): Promise<boolean> {
@@ -222,14 +226,35 @@ onBeforeUnmount(() => stopRequests?.());
     <button v-else type="button" data-guide="export" :title="`${t('file.exportPdf')} (Ctrl+P)`" @click="exportPdf()">
       {{ t('file.exportPdf') }}
     </button>
-    <button
-      type="button"
-      class="primary"
-      :title="`${t('file.save')} (Ctrl+S) · ${t('file.saveAs')} (Ctrl+Shift+S)`"
-      @click="save()"
-    >
-      {{ t('file.save') }}
-    </button>
+    <span class="split save">
+      <button
+        type="button"
+        class="primary"
+        :title="`${t('file.save')} (Ctrl+S) · ${t('file.saveAs')} (Ctrl+Shift+S)`"
+        @click="save()"
+      >
+        {{ t('file.save') }}
+      </button>
+      <DropdownMenuRoot>
+        <DropdownMenuTrigger as-child>
+          <button type="button" class="primary more" :aria-label="t('file.saveMenu')" :title="t('file.saveMenu')">▾</button>
+        </DropdownMenuTrigger>
+        <DropdownMenuPortal>
+          <DropdownMenuContent class="popup-menu" align="end" :side-offset="6">
+            <DropdownMenuItem class="popup-menu-item shortcut" @select="save(true)">
+              <span>{{ t('file.saveAs') }}</span>
+              <small>Ctrl+Shift+S</small>
+            </DropdownMenuItem>
+            <DropdownMenuSeparator class="popup-menu-separator" />
+            <DropdownMenuCheckboxItem v-model="preferences.autoSave" class="popup-menu-item check">
+              <span class="tick"><DropdownMenuItemIndicator>✓</DropdownMenuItemIndicator></span>
+              <span>{{ t('file.autoSave') }}</span>
+              <small>{{ t('file.autoSaveHint') }}</small>
+            </DropdownMenuCheckboxItem>
+          </DropdownMenuContent>
+        </DropdownMenuPortal>
+      </DropdownMenuRoot>
+    </span>
   </div>
 </template>
 
@@ -266,5 +291,17 @@ button.primary {
   background: var(--accent);
   color: var(--accent-ink);
   font-weight: 600;
+}
+
+/* Salvar e o ▾ formam um botão só, com um fio entre os dois. */
+.save .primary:first-child {
+  border-radius: 7px 0 0 7px;
+}
+
+.save .more {
+  margin-left: 0;
+  padding: 5px 6px;
+  border-radius: 0 7px 7px 0;
+  border-left: 1px solid rgb(255 255 255 / 30%);
 }
 </style>

@@ -149,6 +149,21 @@ button {
   white-space: nowrap;
 }
 
+/* Opção que liga e desliga, com o ✓ à esquerda e a explicação embaixo. */
+.popup-menu-item.check {
+  grid-template-columns: 16px 1fr;
+  column-gap: 6px;
+}
+
+.popup-menu-item.check small {
+  grid-column: 2;
+}
+
+.popup-menu-item.check .tick {
+  grid-row: span 2;
+  color: var(--accent);
+}
+
 /* Item com o atalho à direita (menu Arquivo da barra estreita). */
 .popup-menu-item.shortcut {
   grid-template-columns: 1fr auto;

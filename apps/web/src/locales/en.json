@@ -53,7 +53,12 @@
     "directorSuffix": "director",
     "recent": "Recently opened",
     "clearRecent": "Clear the list",
-    "menu": "File"
+    "menu": "File",
+    "saving": "saving…",
+    "saveMenu": "More save options",
+    "autoSave": "Save automatically",
+    "autoSaveHint": "Writes to the file on its own, right after you stop typing",
+    "autosaveFailed": "Could not save to the file automatically ({detail}). Use Save."
   },
   "recovery": {
     "ask": "Macbeth closed without saving “{name}”. There is a backup copy from {time}. Do you want to recover it?",

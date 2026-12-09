@@ -5,7 +5,7 @@ import { onScopeDispose, ref, type Ref } from 'vue';
  * estão nas media queries do CSS: mudou aqui, muda lá.
  */
 /** Abaixo disto, Novo, Abrir e Importar viram o menu Arquivo e Papel/Coxia vira um botão só. */
-export const COMPACT_BAR = '(max-width: 1200px)';
+export const COMPACT_BAR = '(max-width: 1260px)';
 
 /** Abaixo disto, Sumário e Peça abrem por cima do texto, como gaveta (stores/layout.ts). */
 export const DRAWER_LAYOUT = '(max-width: 1000px)';

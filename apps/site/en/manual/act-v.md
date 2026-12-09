@@ -10,7 +10,8 @@ Saving the play, bringing it in from other programs and printing.
 - **Save** (<kbd>Ctrl</kbd>+<kbd>S</kbd>) writes the play to a `.mbth` file. **Save as** (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>) saves under another name.
 - **Open** (<kbd>Ctrl</kbd>+<kbd>O</kbd>) opens a `.mbth`. On the computer, you can also double-click the file. The arrow next to **Open** lists **recently opened** files.
 - **Import** (<kbd>Ctrl</kbd>+<kbd>I</kbd>) brings in a play from `.docx` (Word), `.odt` (LibreOffice) or Fountain. Macbeth tries to recognise acts, scenes, characters and speeches; check the result and save it as `.mbth`.
-- **Backup copy:** while there are unsaved changes, Macbeth keeps a copy every few seconds. If the app or the computer crashes, it offers to recover your work the next time it opens. Your file is never touched.
+- **Save automatically:** once the play has a file (saved once), Macbeth writes to it on its own, 3 seconds after you stop typing. Next to the name you see "saving…" and then "saved". To turn it off, use the arrow next to **Save**. A new play, with no file yet, waits for the first **Save**.
+- **Backup copy:** while there are unsaved changes, Macbeth keeps a copy every few seconds. If the app or the computer crashes, it offers to recover your work the next time it opens. That copy never touches your file.
 
 A `.mbth` file keeps everything: text, characters, cuts, notes, revisions and the play's dictionary.
 

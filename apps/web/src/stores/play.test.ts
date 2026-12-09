@@ -7,6 +7,7 @@ import { setFileProvider, type FileHandle, type FileProvider } from '../files';
 import { clearRecent, recentFiles } from '../files/recent';
 import { setRecoveryStore, type RecoveryCopy, type RecoveryStore } from '../files/recovery';
 import { i18n } from '../i18n';
+import { useNotice } from './notice';
 import { usePlayStore } from './play';
 
 beforeEach(() => setActivePinia(createPinia()));
@@ -438,3 +439,96 @@ describe('arquivos recentes', () => {
   });
 });
 
+
+describe('salvamento automático', () => {
+  const play = () => addCharacter(createPlay({ title: 'Macbeth' }), 'Banquo').play;
+
+  /** Abre um arquivo com o salvamento automático ligado (ou não) e relógio falso. */
+  async function opened(autoSave = true) {
+    vi.useFakeTimers();
+    const files = fakeFiles({ name: 'macbeth.mbth', bytes: writeMbth({ play: play(), extras: {} }) });
+    const store = usePlayStore();
+    store.autoSave = autoSave;
+    await store.open();
+    return { store, files };
+  }
+
+  it('grava no mesmo arquivo 3 s depois da última alteração', async () => {
+    const { store, files } = await opened();
+    store.updateTitlePage({ title: 'A peça escocesa' });
+    await vi.advanceTimersByTimeAsync(2_000);
+    store.updateTitlePage({ title: 'A peça escocesa!' });
+    await vi.advanceTimersByTimeAsync(2_000);
+    expect(files.saves).toHaveLength(0);
+
+    await vi.advanceTimersByTimeAsync(1_000);
+    expect(files.saves).toHaveLength(1);
+    expect(files.saves[0]!.handle).toBe('/peças/macbeth.mbth');
+    expect(readMbth(files.saves[0]!.bytes).play.titlePage.title).toBe('A peça escocesa!');
+    expect(store.dirty).toBe(false);
+  });
+
+  it('peça nova, sem arquivo, espera o primeiro Salvar', async () => {
+    vi.useFakeTimers();
+    const files = fakeFiles();
+    const store = usePlayStore();
+    store.autoSave = true;
+    store.updateTitlePage({ title: 'Nova' });
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(files.saves).toHaveLength(0);
+    expect(store.dirty).toBe(true);
+  });
+
+  it('desligado, não grava sozinho; ligar grava o que está pendente', async () => {
+    const { store, files } = await opened(false);
+    store.updateTitlePage({ title: 'Outra' });
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(files.saves).toHaveLength(0);
+
+    store.autoSave = true;
+    await vi.advanceTimersByTimeAsync(3_000);
+    expect(files.saves).toHaveLength(1);
+  });
+
+  it('abrir um arquivo não grava nada sozinho', async () => {
+    const { files } = await opened();
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(files.saves).toHaveLength(0);
+  });
+
+  it('alteração feita durante a gravação continua pendente e é gravada depois', async () => {
+    const { store, files } = await opened();
+    store.updateTitlePage({ title: 'Primeira' });
+    await vi.advanceTimersByTimeAsync(2_999);
+    // A gravação começa e, antes de terminar, chega outra alteração.
+    const pending = vi.advanceTimersByTimeAsync(1);
+    store.updateTitlePage({ title: 'Segunda' });
+    await pending;
+    expect(store.dirty).toBe(true);
+
+    await vi.advanceTimersByTimeAsync(3_000);
+    expect(readMbth(files.saves.at(-1)!.bytes).play.titlePage.title).toBe('Segunda');
+    expect(store.dirty).toBe(false);
+  });
+
+  it('se a gravação falhar, avisa uma vez e a peça continua não salva', async () => {
+    const { store } = await opened();
+    setFileProvider({
+      open: async () => null,
+      save: async () => {
+        throw new Error('disco cheio');
+      },
+    });
+    const notice = useNotice();
+    const shown = vi.spyOn(notice, 'show');
+
+    store.updateTitlePage({ title: 'A' });
+    await vi.advanceTimersByTimeAsync(3_000);
+    store.updateTitlePage({ title: 'B' });
+    await vi.advanceTimersByTimeAsync(3_000);
+
+    expect(shown).toHaveBeenCalledTimes(1);
+    expect(shown.mock.calls[0]![0]).toContain('disco cheio');
+    expect(store.dirty).toBe(true);
+  });
+});
