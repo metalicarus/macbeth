@@ -21,7 +21,7 @@ export interface Release {
 
 const API = 'https://api.github.com/repos/metalicarus/macbeth/releases/latest';
 
-/** Os nomes trazem a versão: Macbeth_1.0.0_x64-setup.exe, Macbeth-1.0.0-1.x86_64.rpm. */
+/** Os nomes trazem a versão: Macbeth_1.1.0_x64-setup.exe, Macbeth-1.1.0-1.x86_64.rpm. */
 const PATTERNS: Record<Seat, RegExp> = {
   win: /_x64-setup\.exe$/,
   msi: /\.msi$/,
@@ -32,19 +32,33 @@ const PATTERNS: Record<Seat, RegExp> = {
   appimage: /\.AppImage$/,
 };
 
+/** A resposta da API do GitHub, só com o que o site usa. */
+export interface ReleaseData {
+  tag_name: string;
+  assets: { name: string; size: number; browser_download_url: string }[];
+}
+
+/**
+ * Um arquivo por ingresso. Entre os que servem, vale o que traz a versão da
+ * release no nome: um arquivo de outra versão que tenha sobrado na página
+ * (de uma geração cancelada, por exemplo) nunca é oferecido. Se nenhum traz
+ * a versão (os nomes mudaram), vale o primeiro que serve.
+ */
+export function pickRelease(data: ReleaseData): Release {
+  const version = data.tag_name.replace(/^v/, '');
+  const assets: Partial<Record<Seat, Asset>> = {};
+  for (const [seat, pattern] of Object.entries(PATTERNS) as [Seat, RegExp][]) {
+    const fitting = data.assets.filter((a) => pattern.test(a.name));
+    const found = fitting.find((a) => a.name.includes(version)) ?? fitting[0];
+    if (found) assets[seat] = { url: found.browser_download_url, name: found.name, size: found.size };
+  }
+  return { version, assets };
+}
+
 export async function fetchRelease(): Promise<Release> {
   const response = await fetch(API, { headers: { Accept: 'application/vnd.github+json' } });
   if (!response.ok) throw new Error(`GitHub respondeu ${response.status}`);
-  const data = (await response.json()) as {
-    tag_name: string;
-    assets: { name: string; size: number; browser_download_url: string }[];
-  };
-  const assets: Partial<Record<Seat, Asset>> = {};
-  for (const [seat, pattern] of Object.entries(PATTERNS) as [Seat, RegExp][]) {
-    const found = data.assets.find((a) => pattern.test(a.name));
-    if (found) assets[seat] = { url: found.browser_download_url, name: found.name, size: found.size };
-  }
-  return { version: data.tag_name.replace(/^v/, ''), assets };
+  return pickRelease((await response.json()) as ReleaseData);
 }
 
 export function hrefFor(release: Release | null, seat: Seat): string {
