@@ -21,9 +21,22 @@ After importing, check and save as .mbth.
 
 ## PDF
 
-**Export PDF** (<kbd>Ctrl</kbd>+<kbd>P</kbd>) creates an A4 PDF in Courier Prime with numbered pages. With a title, it starts with the title page and the character page, in order of first appearance.
+**Export**, option **PDF** (<kbd>Ctrl</kbd>+<kbd>P</kbd>), creates an A4 PDF in Courier Prime with numbered pages. With a title, it starts with the title page and the character page, in order of first appearance. Up to version 1.1, the button is called **Export PDF**.
 
 If the play has cuts, there are two versions:
 
 - **Performance PDF** (<kbd>Ctrl</kbd>+<kbd>P</kbd>): without the cut passages.
 - **Director's PDF** (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>): with the cuts struck through.
+
+## Fountain
+
+*From version 1.2 on.*
+
+**Export**, option **Fountain**, writes the play as plain text, in a format other script editors can open. It carries the title page, acts, scenes, speeches, parentheticals and stage directions.
+
+Left out:
+
+- the cut passages, as in the performance PDF;
+- notes, revisions, the characters' colours and descriptions, and the play's dictionary.
+
+So keep saving the play as `.mbth`: Fountain is a copy to take to another program.

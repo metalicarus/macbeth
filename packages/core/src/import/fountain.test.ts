@@ -89,4 +89,14 @@ describe('fountainToPlay', () => {
   it('sem folha de título, a folha de rosto fica vazia', () => {
     expect(fountainToPlay('MACBETH\nOlá.').titlePage).toEqual({ title: '', author: '' });
   });
+
+  it('ação forçada com "!" é sempre rubrica, e mantém as quebras de linha forçadas', () => {
+    const play = fountainToPlay('!Ato II\n\n!MACBETH\n!Olá.\n\n!Ele sai\ndevagar.');
+    expect(outline(play)).toEqual(['rubrica: Ato II', 'rubrica: MACBETH\nOlá.', 'rubrica: Ele sai devagar.']);
+  });
+
+  it('linha com dois espaços é um verso vazio; no fim da fala, não conta', () => {
+    const play = fountainToPlay('MACBETH\nAmanhã,\n  \ne amanhã.\n  \n\nBANQUO\nOi.');
+    expect(outline(play)).toEqual(['MACBETH: Amanhã,\n\ne amanhã.', 'BANQUO: Oi.']);
+  });
 });

@@ -7,7 +7,7 @@ The Macbeth screen has four parts: the top bar, the outline on the left, the pag
 
 ## Top bar
 
-The modes (**Write**, **Structure**, **Rehearse**), files (**New**, **Open**, **Import**, **Export PDF**, **Save**), the look (**Paper** or **Wings**), the buttons that show or hide the **Outline** and the **Play** panel, the interface language and the **?** menu.
+The modes (**Write**, **Structure**, **Rehearse**), files (**New**, **Open**, **Import**, **Export**, **Save**), the look (**Paper** or **Wings**), the buttons that show or hide the **Outline** and the **Play** panel, the interface language and the **?** menu.
 
 **In a narrow window**, the bar adjusts on its own: **New**, **Open** and **Import** go into the **File** menu, **Paper** and **Wings** become a single button and, if space runs out, the buttons move to a second line. The **Outline** and the **Play** panel open over the text, like a drawer: click outside it or press **Esc** to close it.
 

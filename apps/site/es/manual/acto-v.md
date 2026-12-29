@@ -21,9 +21,22 @@ Después de importar, revisa y guarda como .mbth.
 
 ## PDF
 
-**Exportar PDF** (<kbd>Ctrl</kbd>+<kbd>P</kbd>) genera el PDF en A4, con la fuente Courier Prime y páginas numeradas. Con título, empieza con la portada y la página de personajes, en el orden en que cada uno entra en escena.
+**Exportar**, opción **PDF** (<kbd>Ctrl</kbd>+<kbd>P</kbd>), genera el PDF en A4, con la fuente Courier Prime y páginas numeradas. Con título, empieza con la portada y la página de personajes, en el orden en que cada uno entra en escena. Hasta la versión 1.1, el botón se llama **Exportar PDF**.
 
 Si la obra tiene cortes, hay dos versiones:
 
 - **PDF del espectáculo** (<kbd>Ctrl</kbd>+<kbd>P</kbd>): sin los fragmentos cortados.
 - **PDF de la dirección** (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>): con los cortes tachados.
+
+## Fountain
+
+*A partir de la versión 1.2.*
+
+**Exportar**, opción **Fountain**, graba la obra en texto simple, en un formato que otros editores de guion pueden abrir. Lleva la portada, los actos, las escenas, los parlamentos, las indicaciones entre paréntesis y las acotaciones.
+
+Quedan fuera:
+
+- los fragmentos cortados, como en el PDF del espectáculo;
+- las notas, las revisiones, los colores y descripciones de los personajes y el diccionario de la obra.
+
+Por eso, sigue guardando la obra en `.mbth`: Fountain es una copia para llevar a otro programa.

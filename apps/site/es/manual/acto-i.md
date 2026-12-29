@@ -7,7 +7,7 @@ La pantalla de Macbeth tiene cuatro partes: la barra superior, el índice a la i
 
 ## Barra superior
 
-Los modos (**Escribir**, **Estructura**, **Ensayar**), los archivos (**Nuevo**, **Abrir**, **Importar**, **Exportar PDF**, **Guardar**), el aspecto (**Papel** o **Bambalinas**), los botones que muestran u ocultan el **Índice** y el panel **Obra**, el idioma de la interfaz y el menú **?**.
+Los modos (**Escribir**, **Estructura**, **Ensayar**), los archivos (**Nuevo**, **Abrir**, **Importar**, **Exportar**, **Guardar**), el aspecto (**Papel** o **Bambalinas**), los botones que muestran u ocultan el **Índice** y el panel **Obra**, el idioma de la interfaz y el menú **?**.
 
 **En una ventana estrecha**, la barra se acomoda sola: **Nuevo**, **Abrir** e **Importar** pasan al menú **Archivo**, **Papel** y **Bambalinas** se vuelven un solo botón y, si falta espacio, los botones bajan a una segunda línea. El **Índice** y el panel **Obra** se abren sobre el texto, como un cajón: haz clic fuera de él o pulsa **Esc** para cerrarlo.
 

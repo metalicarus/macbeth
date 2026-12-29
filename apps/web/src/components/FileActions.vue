@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MbthError } from '@macbeth/core';
+import { MbthError, playToFountain } from '@macbeth/core';
 import {
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
@@ -16,7 +16,7 @@ import {
 } from 'reka-ui';
 import { computed, onBeforeUnmount, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { baseName, fileProvider, PDF_FILE, suggestedFileName } from '../files';
+import { baseName, fileProvider, FOUNTAIN_FILE, PDF_FILE, suggestedFileName } from '../files';
 import { alertDialog, confirmDialog } from '../files/dialogs';
 import { clearRecent, forgetRecent, recentFiles } from '../files/recent';
 import { onOpenRequests } from '../files/requests';
@@ -92,10 +92,13 @@ const importFile = () =>
     );
   });
 
-/** Com cortes na peça, o Exportar PDF oferece a versão do espetáculo e a cópia da direção. */
+/** Com cortes na peça, o Exportar oferece dois PDFs: a versão do espetáculo e a cópia da direção. */
 const hasCuts = computed(() =>
   store.play.acts.some((act) => act.scenes.some((scene) => scene.elements.some((e) => e.cuts?.length))),
 );
+
+/** Nome sugerido para o que é exportado: o do arquivo, o título da peça ou "Sem título". */
+const exportName = () => store.fileName?.replace(/\.mbth$/i, '') || store.play.titlePage.title || t('app.untitled');
 
 const exportPdf = (cuts: 'omit' | 'strike' = 'omit') =>
   run(async () => {
@@ -106,9 +109,14 @@ const exportPdf = (cuts: 'omit' | 'strike' = 'omit') =>
       revisions: (store.play.revisions ?? []).map(revisionLabel),
     };
     const bytes = await playToPdf(store.play, await scriptFonts(), labels, cuts);
-    const base = store.fileName?.replace(/\.mbth$/i, '') || store.play.titlePage.title || t('app.untitled');
-    const name = cuts === 'strike' ? `${base} (${t('file.directorSuffix')})` : base;
+    const name = cuts === 'strike' ? `${exportName()} (${t('file.directorSuffix')})` : exportName();
     await fileProvider().save(bytes, null, suggestedFileName(name, PDF_FILE.extension), PDF_FILE);
+  });
+
+const exportFountain = () =>
+  run(async () => {
+    const bytes = new TextEncoder().encode(playToFountain(store.play));
+    await fileProvider().save(bytes, null, suggestedFileName(exportName(), FOUNTAIN_FILE.extension), FOUNTAIN_FILE);
   });
 
 function onKeydown(event: KeyboardEvent) {
@@ -206,26 +214,34 @@ onBeforeUnmount(() => stopRequests?.());
     <button v-if="!compact" type="button" :title="`${t('import.button')} .docx, .odt, Fountain (Ctrl+I)`" @click="importFile">
       {{ t('import.button') }}
     </button>
-    <DropdownMenuRoot v-if="hasCuts">
+    <DropdownMenuRoot>
       <DropdownMenuTrigger as-child>
-        <button type="button" data-guide="export">{{ t('file.exportPdf') }} ▾</button>
+        <button type="button" data-guide="export">{{ t('file.export') }} ▾</button>
       </DropdownMenuTrigger>
       <DropdownMenuPortal>
         <DropdownMenuContent class="popup-menu" align="end" :side-offset="6">
-          <DropdownMenuItem class="popup-menu-item" @select="exportPdf('omit')">
-            <span>{{ t('file.exportShow') }}</span>
-            <small>{{ t('file.exportShowHint') }}</small>
+          <template v-if="hasCuts">
+            <DropdownMenuItem class="popup-menu-item" @select="exportPdf('omit')">
+              <span>{{ t('file.exportShow') }}</span>
+              <small>{{ t('file.exportShowHint') }}</small>
+            </DropdownMenuItem>
+            <DropdownMenuItem class="popup-menu-item" @select="exportPdf('strike')">
+              <span>{{ t('file.exportDirector') }}</span>
+              <small>{{ t('file.exportDirectorHint') }}</small>
+            </DropdownMenuItem>
+          </template>
+          <DropdownMenuItem v-else class="popup-menu-item" @select="exportPdf()">
+            <span>PDF</span>
+            <small>{{ t('file.exportPdfHint') }}</small>
           </DropdownMenuItem>
-          <DropdownMenuItem class="popup-menu-item" @select="exportPdf('strike')">
-            <span>{{ t('file.exportDirector') }}</span>
-            <small>{{ t('file.exportDirectorHint') }}</small>
+          <DropdownMenuSeparator class="popup-menu-separator" />
+          <DropdownMenuItem class="popup-menu-item" @select="exportFountain">
+            <span>Fountain</span>
+            <small>{{ t(hasCuts ? 'file.exportFountainCutsHint' : 'file.exportFountainHint') }}</small>
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenuPortal>
     </DropdownMenuRoot>
-    <button v-else type="button" data-guide="export" :title="`${t('file.exportPdf')} (Ctrl+P)`" @click="exportPdf()">
-      {{ t('file.exportPdf') }}
-    </button>
     <span class="split save">
       <button
         type="button"
