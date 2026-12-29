@@ -1,5 +1,6 @@
 export * from './annotations';
 export * from './characters';
+export * from './export/fountain';
 export * from './ids';
 export * from './import/builder';
 export * from './import/fountain';

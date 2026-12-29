@@ -1,3 +1,4 @@
+import { SCENE_HEADING, TITLE_KEY, unescapeMarkup } from '../fountain-syntax';
 import { classifyLine } from '../lines';
 import type { Play } from '../model';
 import { PlayBuilder } from './builder';
@@ -6,7 +7,7 @@ import { PlayBuilder } from './builder';
  * Leitor de Fountain (fountain.io), o formato de texto simples dos roteiros,
  * adaptado ao teatro:
  *
- *   Title: / Author:                    → folha de rosto
+ *   Title: / Subtitle: / Author:        → folha de rosto
  *   # Ato I  /  ## Cena 1               → ato / cena (seções)
  *   INT. CASA - NOITE  /  .CENA         → cena (cabeçalho, ou forçado com ".")
  *   Ato II / Cena 3 (como ação)         → ato / cena, como no editor
@@ -15,12 +16,12 @@ import { PlayBuilder } from './builder';
  *   > centralizado <, transições, ação   → rubrica
  *   [[notas]], /* comentários *\/, ===    → ignorados
  *
- * Linhas de ação seguidas viram uma rubrica só. Linhas de diálogo seguidas
- * viram linhas da mesma fala (versos).
+ * Linhas de ação seguidas viram uma rubrica só; as forçadas com "!" são
+ * sempre rubrica e mantêm a quebra de linha. Linhas de diálogo seguidas viram
+ * linhas da mesma fala (versos), e uma linha só com dois espaços é um verso
+ * vazio no meio dela.
  */
 
-const TITLE_KEY = /^([A-Za-z][A-Za-z ]*):\s*(.*)$/;
-const SCENE_HEADING = /^(?:INT|EXT|EST|INT\.?\/EXT|I\/E)[.\s]/i;
 const FORCED_SCENE = /^\.(?!\.)\s*(.*)$/;
 const SECTION = /^(#+)\s*(.*)$/;
 const CENTERED = /^>\s*(.*?)\s*<$/;
@@ -29,10 +30,13 @@ const PARENTHETICAL = /^\((.*)\)$/;
 const CHARACTER_EXTENSION = /\s*\([^)]*\)\s*$/;
 
 function stripMarkup(source: string): string {
-  return source
-    .replace(/\r\n?/g, '\n')
-    .replace(/\/\*[\s\S]*?\*\//g, '')
-    .replace(/\[\[[\s\S]*?\]\]/g, '');
+  return unescapeMarkup(
+    source
+      .replace(/^\uFEFF/, '')
+      .replace(/\r\n?/g, '\n')
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .replace(/\[\[[\s\S]*?\]\]/g, ''),
+  );
 }
 
 /** Nome do personagem numa linha de deixa, ou null se a linha não é uma deixa. */
@@ -62,7 +66,12 @@ export function fountainToPlay(source: string): Play {
       }
     }
     const join = (k: string) => (values[k] ?? []).join(' ').trim();
-    builder.titlePage({ title: join('title'), author: join('author') || join('authors') });
+    const subtitle = join('subtitle');
+    builder.titlePage({
+      title: join('title'),
+      author: join('author') || join('authors'),
+      ...(subtitle ? { subtitle } : {}),
+    });
   }
 
   let previousBlank = true;
@@ -74,6 +83,17 @@ export function fountainToPlay(source: string): Play {
     }
     const startsBlock = previousBlank;
     previousBlank = false;
+
+    // Ação forçada: rubrica, pareça o que parecer.
+    if (line.startsWith('!')) {
+      let text = line.slice(1).trim();
+      while (i + 1 < lines.length && lines[i + 1]!.trim() !== '') {
+        const more = lines[++i]!.trim();
+        text += more.startsWith('!') ? `\n${more.slice(1).trim()}` : ` ${more}`;
+      }
+      builder.direction(text);
+      continue;
+    }
 
     if (/^={3,}$/.test(line) || /^=(?!=)/.test(line)) continue;
 
@@ -101,7 +121,14 @@ export function fountainToPlay(source: string): Play {
     if (name) {
       builder.speech(name, '');
       // Diálogo: as linhas seguintes até a próxima linha vazia.
-      for (i++; i < lines.length && lines[i]!.trim() !== ''; i++) {
+      let emptyVerses = 0;
+      for (i++; i < lines.length && (lines[i]!.trim() !== '' || /^ {2,}$/.test(lines[i]!)); i++) {
+        if (lines[i]!.trim() === '') {
+          emptyVerses++;
+          continue;
+        }
+        // Só conta o verso vazio que tem fala depois dele.
+        for (; emptyVerses > 0; emptyVerses--) builder.continueSpeech('');
         const dialogue = lines[i]!.trim().replace(/^~\s*/, '');
         const parenthetical = PARENTHETICAL.exec(dialogue);
         if (!(parenthetical && builder.setParenthetical(parenthetical[1]!.trim()))) builder.continueSpeech(dialogue);
@@ -116,20 +143,19 @@ export function fountainToPlay(source: string): Play {
       continue;
     }
 
-    const action = line.replace(/^!/, '');
-    const kind = classifyLine(action);
+    const kind = classifyLine(line);
     if (kind === 'act') {
-      builder.act(action);
+      builder.act(line);
       continue;
     }
     if (kind === 'scene') {
-      builder.scene(action);
+      builder.scene(line);
       continue;
     }
 
     // Linhas de ação seguidas formam uma rubrica só.
-    const block = [action];
-    while (i + 1 < lines.length && lines[i + 1]!.trim() !== '') block.push(lines[++i]!.trim().replace(/^!/, ''));
+    const block = [line];
+    while (i + 1 < lines.length && lines[i + 1]!.trim() !== '') block.push(lines[++i]!.trim());
     builder.direction(block.join(' '));
   }
 
