@@ -29,12 +29,18 @@ const { identifier } = JSON.parse(readFileSync(new URL('../src-tauri/tauri.conf.
 
 const PORTA = 9222;
 /*
- * Os argumentos do navegador que abrem a porta para o teste. O WebView2 os lê
- * da variável de ambiente ou, por programa, do registro; vão pelos dois.
+ * Os argumentos do navegador que abrem a porta para o teste. Nas máquinas do
+ * GitHub o app roda como administrador, e aí o WebView2 (da versão 150 em
+ * diante) ignora a variável de ambiente WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS
+ * e o registro do usuário: só vale o registro da máquina (HKLM), que ele só
+ * consulta sem a variável. Ver MicrosoftEdge/WebView2Feedback#5640.
  */
+const REGISTRO = 'HKLM\\Software\\Policies\\Microsoft\\Edge\\WebView2\\AdditionalBrowserArguments';
 const ARGUMENTOS = `--remote-debugging-port=${PORTA} --remote-allow-origins=*`;
-const env = { ...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: ARGUMENTOS };
-const REGISTRO = 'HKCU\\Software\\Policies\\Microsoft\\Edge\\WebView2\\AdditionalBrowserArguments';
+/** Da mais simples à que também impede o WebView2 de baixar os próprios privilégios ao abrir. */
+const VARIANTES = [ARGUMENTOS, `${ARGUMENTOS} --do-not-de-elevate`];
+
+const env = Object.fromEntries(Object.entries(process.env).filter(([nome]) => !nome.toUpperCase().startsWith('WEBVIEW2_')));
 
 const powershell = (comando) => executar('powershell', ['-NoProfile', '-NonInteractive', '-Command', comando], { env });
 const entreAspas = (texto) => `'${texto.replaceAll("'", "''")}'`;
@@ -89,8 +95,11 @@ const sistema = {
       '--- portas abertas pelo WebView2'
       $ids = (Get-Process msedgewebview2).Id
       Get-NetTCPConnection -State Listen | Where-Object OwningProcess -in $ids | ForEach-Object { "$($_.LocalAddress):$($_.LocalPort)" }
+      '--- arquivo da porta'
+      Get-Content "$env:LOCALAPPDATA\\${identifier}\\EBWebView\\DevToolsActivePort"
       '--- quedas de programa'
-      Get-WinEvent -FilterHashtable @{ LogName = 'Application'; Level = 2; StartTime = (Get-Date).AddMinutes(-5) } -MaxEvents 5 | ForEach-Object { $_.Message }`);
+      Get-WinEvent -FilterHashtable @{ LogName = 'Application'; Level = 2; StartTime = (Get-Date).AddMinutes(-5) } -MaxEvents 20 | Where-Object Message -notlike '*grace period*' | ForEach-Object { $_.Message }
+      exit 0`);
     return stdout.replaceAll('\r', '').trim();
   },
 
@@ -104,9 +113,30 @@ const sistema = {
   },
 };
 
-await executar('reg', ['add', REGISTRO, '/v', processo, '/t', 'REG_SZ', '/d', ARGUMENTOS, '/f']);
+/** Fica com a primeira variante que abre a porta e apaga os rastros dessa abertura; sem nenhuma, conta o que viu. */
+async function abrirPorta() {
+  const vistos = [];
+  for (const argumentos of VARIANTES) {
+    await executar('reg', ['add', REGISTRO, '/v', processo, '/t', 'REG_SZ', '/d', argumentos, '/f']);
+    spawn(exe, [], { env, detached: true, stdio: 'ignore' }).unref();
+    const janela = await Janela.conectar(PORTA, 40_000).catch(() => null);
+    if (!janela) vistos.push(`===== com ${argumentos}`, await sistema.diagnostico().catch((erro) => erro.message));
+    janela?.desligar();
+    await sistema.fechar().catch((erro) => vistos.push(erro.message));
+    await sistema.apagarDados();
+    if (janela) {
+      console.log(`Porta aberta com ${argumentos}`);
+      return null;
+    }
+  }
+  return vistos.join('\n');
+}
 
-const { resultados, avisos } = await rodar(sistema, { pasta, documentos: join(homedir(), 'Documents') });
+const semPorta = await abrirPorta();
+const { resultados, avisos } = semPorta
+  ? { resultados: [{ nome: 'O teste se conectar ao app', falha: semPorta }], avisos: [] }
+  : await rodar(sistema, { pasta, documentos: join(homedir(), 'Documents') });
+if (semPorta) console.log(semPorta);
 
 const falhas = resultados.filter((r) => r.falha);
 if (process.env.GITHUB_STEP_SUMMARY) {
