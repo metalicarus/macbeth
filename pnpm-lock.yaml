@@ -175,6 +175,9 @@ importers:
       '@tauri-apps/cli':
         specifier: ^2.12.4
         version: 2.12.4
+      fflate:
+        specifier: ^0.8.3
+        version: 0.8.3
 
   apps/site:
     dependencies:
