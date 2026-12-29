@@ -5,11 +5,12 @@ import { UndoRedo } from '@tiptap/extensions/undo-redo';
 import { EditorState } from '@tiptap/pm/state';
 import { Extension } from '@tiptap/core';
 import { EditorContent, useEditor } from '@tiptap/vue-3';
-import { computed, onBeforeUnmount, ref, shallowRef, watch } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { playToDoc } from '../editor/convert';
 import { CueSuggest, type CueSuggestState } from '../editor/cue-suggest';
 import { CutCommand, toggleCut } from '../editor/cut';
+import { Find, type FindState } from '../editor/find';
 import { PlayKeymap } from '../editor/keymap';
 import { elementIdAt, goToElement } from '../editor/navigate';
 import { addNote, NotePins } from '../editor/notes';
@@ -26,7 +27,9 @@ import { usePlayStore } from '../stores/play';
 import { useLayout } from '../stores/layout';
 import { usePreferences } from '../stores/preferences';
 import { stepZoom, wheelZoom } from '../zoom';
+import { isFindKey, isReplaceKey, keyLabel } from '../shortcuts';
 import CueSuggestList from './CueSuggestList.vue';
+import FindBar from './FindBar.vue';
 import SpellMenu, { type SpellTarget } from './SpellMenu.vue';
 import ZoomControl from './ZoomControl.vue';
 
@@ -37,6 +40,8 @@ const preferences = usePreferences();
 const layout = useLayout();
 const bridge = useEditorBridge();
 const page = ref<HTMLElement>();
+const findBar = ref<InstanceType<typeof FindBar>>();
+const findState = shallowRef<FindState | null>(null);
 const suggestion = shallowRef<CueSuggestState>({ open: false, items: [], index: 0, from: 0 });
 
 const PLACEHOLDER_KEYS: Record<string, string> = {
@@ -95,6 +100,7 @@ const editor = useEditor({
         return characterWords.value.has(lower) || bridge.ignoredWords.has(lower);
       },
     }),
+    Find.configure({ onChange: (state) => (findState.value = state) }),
     NoteShortcut,
     CueSuggest.configure({
       suggest: (query) => suggestCharacters(store.play, query),
@@ -234,21 +240,48 @@ function cut() {
   ed.view.focus();
 }
 
+/** Abre a busca, já com o trecho selecionado no texto, se ele couber numa parte só. */
+function find(withReplace = false) {
+  const ed = editor.value;
+  if (!ed) return;
+  const { $from, $to } = ed.state.selection;
+  const selected = $from.sameParent($to) ? ed.state.doc.textBetween($from.pos, $to.pos, undefined, '\n') : '';
+  void findBar.value?.start(ed.isFocused && !selected.includes('\n') ? selected : '', withReplace);
+}
+
+// Ctrl+F e Ctrl+H valem com o foco em qualquer lugar da tela; F3 anda pelos achados.
+function onKeydown(event: KeyboardEvent) {
+  if (navigation.mode !== 'write') return;
+  if (isFindKey(event)) find();
+  else if (isReplaceKey(event)) find(true);
+  else if (event.key === 'F3' && findBar.value?.isOpen) findBar.value.step(event.shiftKey ? -1 : 1);
+  else return;
+  event.preventDefault();
+}
+onMounted(() => window.addEventListener('keydown', onKeydown));
+
 onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKeydown);
   bridge.editor = null;
   editor.value?.destroy();
 });
 </script>
 
 <template>
-  <div class="toolbar" :style="zoomVar">
-    <!-- mousedown.prevent mantém a seleção do texto ao clicar no botão. -->
-    <button type="button" :title="t('editor.toolbar.cutHint')" @mousedown.prevent @click="cut">
-      {{ t('editor.toolbar.cut') }} <kbd>Ctrl+Shift+X</kbd>
-    </button>
-    <label><input v-model="preferences.showCuts" type="checkbox" /> {{ t('editor.toolbar.showCuts') }}</label>
-    <span class="spacer"></span>
-    <ZoomControl v-model="preferences.zoom.write" />
+  <div class="tools" :style="zoomVar">
+    <div class="toolbar">
+      <!-- mousedown.prevent mantém a seleção do texto ao clicar no botão. -->
+      <button type="button" :title="t('editor.toolbar.cutHint')" @mousedown.prevent @click="cut">
+        {{ t('editor.toolbar.cut') }} <kbd>Ctrl+Shift+X</kbd>
+      </button>
+      <button type="button" :title="t('editor.toolbar.findHint')" @mousedown.prevent @click="find()">
+        {{ t('editor.toolbar.find') }} <kbd>{{ keyLabel('Mod') }}+F</kbd>
+      </button>
+      <label><input v-model="preferences.showCuts" type="checkbox" /> {{ t('editor.toolbar.showCuts') }}</label>
+      <span class="spacer"></span>
+      <ZoomControl v-model="preferences.zoom.write" />
+    </div>
+    <FindBar v-if="editor" ref="findBar" :editor="editor" :state="findState" />
   </div>
   <div
     ref="page"
@@ -264,20 +297,24 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.toolbar {
+.tools {
   position: sticky;
   top: 0;
   z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 14px;
+  container-type: inline-size;
   /* Acompanha a página, mas não fica estreita demais para os botões. */
   max-width: max(640px, calc(640px * var(--zoom)));
   margin: 0 auto;
-  padding: 8px 2px;
   background: var(--desk);
   font-size: 12px;
   color: var(--muted);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 2px;
 }
 
 .toolbar button {
@@ -308,6 +345,18 @@ onBeforeUnmount(() => {
   flex: 1;
 }
 
+.toolbar button,
+.toolbar label {
+  white-space: nowrap;
+}
+
+/* Com pouco espaço, os botões ficam sem o atalho escrito (ele continua na dica). */
+@container (max-width: 600px) {
+  .toolbar kbd {
+    display: none;
+  }
+}
+
 .page {
   position: relative;
   background: var(--page);
@@ -329,6 +378,18 @@ onBeforeUnmount(() => {
   text-underline-offset: 3px;
 }
 
+/* Localizar: todos os achados, e o atual em destaque. A margem o afasta das bordas ao rolar até ele. */
+.page :deep(.find-match) {
+  background: color-mix(in srgb, var(--find) 35%, transparent);
+  border-radius: 2px;
+}
+
+.page :deep(.find-current) {
+  background: var(--find);
+  color: var(--find-ink);
+  scroll-margin: 25vh 0;
+}
+
 /* Corte da direção: o texto continua, riscado em vermelho; pode sumir da tela. */
 .page :deep(.cut) {
   color: var(--cut);
@@ -339,6 +400,15 @@ onBeforeUnmount(() => {
 .page.hide-cuts :deep(.cut),
 .page.hide-cuts :deep(.fully-cut) {
   display: none;
+}
+
+/* Um achado dentro de um corte oculto aparece enquanto for o atual. */
+.page.hide-cuts :deep(.cut:has(.find-current)) {
+  display: inline;
+}
+
+.page.hide-cuts :deep(.fully-cut:has(.find-current)) {
+  display: block;
 }
 
 /* Fala cortada inteira: o nome e o parentético também aparecem riscados. */

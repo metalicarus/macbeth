@@ -40,6 +40,8 @@
   --note-ink: #5a4500;
   --desk: #dbdee5;
   --cut: #b3261e;
+  --find: #ffc53d;
+  --find-ink: #1c1e26;
 }
 
 :root[data-look='coxia'] {
@@ -57,6 +59,8 @@
   --note-ink: #f1d48e;
   --desk: #08090d;
   --cut: #ff7b72;
+  --find: #f2a93b;
+  --find-ink: #1a1206;
 }
 
 *,

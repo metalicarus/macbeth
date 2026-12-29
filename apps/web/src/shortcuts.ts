@@ -21,6 +21,22 @@ export interface ShortcutGroup {
   items: Shortcut[];
 }
 
+/** No macOS, ⌘H esconde o app: lá, substituir é ⌥⌘F, como nos programas da Apple. */
+export const replaceKeys = (mac = isMac()): Key[] => (mac ? ['Mod', 'Alt', 'F'] : ['Mod', 'H']);
+
+type KeyPress = Pick<KeyboardEvent, 'key' | 'code' | 'ctrlKey' | 'metaKey' | 'altKey' | 'shiftKey'>;
+
+export function isFindKey(event: KeyPress): boolean {
+  return (event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === 'f';
+}
+
+export function isReplaceKey(event: KeyPress, mac = isMac()): boolean {
+  if (event.shiftKey) return false;
+  // Com ⌥, `key` vem como outro caractere ("ƒ"); `code` é a tecla em si.
+  if (mac) return event.metaKey && event.altKey && event.code === 'KeyF';
+  return event.ctrlKey && !event.altKey && event.key.toLowerCase() === 'h';
+}
+
 export const SHORTCUTS: ShortcutGroup[] = [
   {
     title: 'file',
@@ -63,6 +79,9 @@ export const SHORTCUTS: ShortcutGroup[] = [
     items: [
       { keys: [['Mod', 'Z']], description: 'undo' },
       { keys: [['Mod', 'Shift', 'Z'], ['Mod', 'Y']], description: 'redo' },
+      { keys: [['Mod', 'F']], description: 'find' },
+      { keys: [replaceKeys()], description: 'replace' },
+      { keys: [['F3'], ['Shift', 'F3']], description: 'findStep' },
       { keys: [['Mod', 'Shift', 'X']], description: 'cut' },
       { keys: [['Mod', 'Alt', 'M']], description: 'note' },
     ],
