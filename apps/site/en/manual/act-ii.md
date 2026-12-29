@@ -30,6 +30,17 @@ If you already write in Fountain, keep your habits.
 
 While you type a character name, Macbeth suggests the existing ones. Use <kbd>↑</kbd> and <kbd>↓</kbd> to choose, <kbd>Enter</kbd> to accept and go to the text, or <kbd>Tab</kbd> to accept and go to the parenthetical.
 
+## Find and replace
+
+*From version 1.2 on.*
+
+<kbd>Ctrl</kbd>+<kbd>F</kbd> opens the search at the top of the page; <kbd>Ctrl</kbd>+<kbd>H</kbd> also opens the **Replace with** field. On macOS, replace is <kbd>⌥</kbd>+<kbd>⌘</kbd>+<kbd>F</kbd>.
+
+- The search covers headings, stage directions, names, parentheticals and speeches. "voce" also finds "Você"; the **Áa** button matches case and accents.
+- <kbd>Enter</kbd> goes to the next match and <kbd>Shift</kbd>+<kbd>Enter</kbd> to the previous one. <kbd>Esc</kbd> closes the search and leaves the cursor at the match.
+- **Replace this** changes the highlighted match and moves on; **Replace all** changes the whole play at once. <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes it.
+- Character names are not changed by the search. To do that, rename the character in the **Play** panel.
+
 ## Spelling
 
 Unknown words are underlined, in the play's language. Right-click one to see suggestions, ignore the word until you close the app, or add it to the **play's dictionary**. That dictionary is in the **Play** panel and travels with the file. Character names are accepted automatically.

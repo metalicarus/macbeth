@@ -6,7 +6,7 @@ A peça é tratada como estrutura (atos, cenas, rubricas, falas e personagens), 
 
 ## O que já faz
 
-- **Escrever:** editor estruturado, com Enter, Tab e atalhos no estilo Fountain; cadastro de personagens, com sugestão do nome e renomear em todo o texto; corretor ortográfico na língua da peça, com dicionário próprio de cada peça.
+- **Escrever:** editor estruturado, com Enter, Tab e atalhos no estilo Fountain; cadastro de personagens, com sugestão do nome e renomear em todo o texto; corretor ortográfico na língua da peça, com dicionário próprio de cada peça; localizar e substituir.
 - **Formatar:** "Em linha" (o padrão das edições brasileiras) ou "Centralizado" (o padrão em inglês), escolhida por peça.
 - **Dirigir:** cortes que podem ser desfeitos, notas pessoais na margem e revisões coloridas, que marcam o que mudou em cada rodada (e podem ser excluídas, se começadas por engano).
 - **Organizar:** sumário de atos e cenas e a tabela de quem fala em cada cena (modo Estrutura).
@@ -19,7 +19,6 @@ A peça é tratada como estrutura (atos, cenas, rubricas, falas e personagens), 
 
 **Versão gratuita (no próprio computador)**
 
-- Localizar e substituir no texto (Ctrl+F e Ctrl+H).
 - Exportar a peça em Fountain, o formato de texto puro usado por outros editores.
 - Pontos de extensão, para que novos modos, painéis e itens de menu possam ser acrescentados sem mexer no núcleo.
 - Testar e ajustar as versões de Windows e macOS, que até agora só foram compiladas.

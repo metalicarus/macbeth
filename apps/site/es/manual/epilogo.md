@@ -39,6 +39,7 @@ El menú **?** → **Atajos de teclado** (o <kbd>Ctrl</kbd>+<kbd>/</kbd> o <kbd>
 | <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Avanza / vuelve dentro del parlamento |
 | <kbd>Shift</kbd>+<kbd>Enter</kbd> | Corta el verso |
 | <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> | Deshacer / Rehacer |
+| <kbd>Ctrl</kbd>+<kbd>F</kbd> / <kbd>Ctrl</kbd>+<kbd>H</kbd> | Buscar / Buscar y reemplazar |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd> | Cortar o deshacer el corte |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>M</kbd> | Nueva nota |
 | <kbd>Ctrl</kbd>+<kbd>=</kbd> / <kbd>Ctrl</kbd>+<kbd>−</kbd> / <kbd>Ctrl</kbd>+<kbd>0</kbd> | Amplía / reduce / vuelve al 100% |

@@ -30,6 +30,17 @@ Si ya escribes en Fountain, no cambies de costumbre.
 
 Al escribir el nombre del personaje, Macbeth sugiere los que ya existen. Usa <kbd>↑</kbd> y <kbd>↓</kbd> para elegir, <kbd>Enter</kbd> para aceptar e ir al texto, o <kbd>Tab</kbd> para aceptar e ir a la acotación breve.
 
+## Buscar y reemplazar
+
+*A partir de la versión 1.2.*
+
+<kbd>Ctrl</kbd>+<kbd>F</kbd> abre la búsqueda en lo alto de la página; <kbd>Ctrl</kbd>+<kbd>H</kbd> abre también el campo **Reemplazar por**. En macOS, reemplazar es <kbd>⌥</kbd>+<kbd>⌘</kbd>+<kbd>F</kbd>.
+
+- La búsqueda recorre títulos, acotaciones, nombres, parentéticos y parlamentos. "corazon" también encuentra "Corazón"; el botón **Áa** distingue mayúsculas y acentos.
+- <kbd>Enter</kbd> va al siguiente resultado y <kbd>Shift</kbd>+<kbd>Enter</kbd> al anterior. <kbd>Esc</kbd> cierra la búsqueda y deja el cursor en el resultado.
+- **Cambiar este** cambia el resultado destacado y pasa al siguiente; **Cambiar todos** cambia la obra entera de una vez. <kbd>Ctrl</kbd>+<kbd>Z</kbd> lo deshace.
+- La búsqueda no cambia los nombres de personajes. Para eso, cambia el nombre en el panel **Obra**.
+
 ## Corrector ortográfico
 
 Las palabras desconocidas quedan subrayadas, en el idioma de la obra. Haz clic derecho en una para ver sugerencias, ignorarla hasta cerrar la aplicación o añadirla al **diccionario de la obra**. Ese diccionario está en el panel **Obra** y viaja con el archivo. Los nombres de los personajes se aceptan automáticamente.
