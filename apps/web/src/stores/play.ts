@@ -48,6 +48,8 @@ export const usePlayStore = defineStore('play', () => {
   const dirty = ref(false);
   /** Sobe quando outra peça é carregada; o editor usa para recarregar o conteúdo. */
   const revision = ref(0);
+  /** A peça aberta é a de exemplo (o guia de boas-vindas fala dela). */
+  const isExample = ref(false);
 
   let handle: FileHandle | null = null;
   // Entradas do .mbth que esta versão não conhece; voltam intactas ao salvar.
@@ -68,6 +70,7 @@ export const usePlayStore = defineStore('play', () => {
     handle = file.handle;
     extras = file.extras;
     dirty.value = false;
+    isExample.value = false;
     revision.value++;
     // Outra peça: a gravação automática pendente era da anterior.
     clearTimeout(autosaveTimer);
@@ -80,6 +83,19 @@ export const usePlayStore = defineStore('play', () => {
   /** Abre a peça de exemplo (Macbeth, em inglês), ainda sem arquivo: salvar pergunta onde. */
   async function openExample() {
     load(await examplePlay(), { name: null, handle: null, extras: {} });
+    isExample.value = true;
+  }
+
+  /**
+   * Na primeira abertura do app, a peça de exemplo só ocupa a tela vazia: se
+   * o app foi aberto por um duplo clique num arquivo, é ele que fica, tenha
+   * chegado antes ou enquanto o exemplo carregava.
+   */
+  async function openFirstExample() {
+    const example = await examplePlay();
+    if (revision.value > 0 || dirty.value) return;
+    load(example, { name: null, handle: null, extras: {} });
+    isExample.value = true;
   }
 
   /** No desktop, o arquivo aberto ou salvo entra nos recentes. */
@@ -400,7 +416,9 @@ export const usePlayStore = defineStore('play', () => {
     autoSave,
     revision,
     newPlay,
+    isExample,
     openExample,
+    openFirstExample,
     open,
     openPath,
     importFrom,

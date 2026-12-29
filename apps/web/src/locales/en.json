@@ -325,10 +325,11 @@
     "back": "Back",
     "next": "Next",
     "done": "Get started",
+    "example": "This is the sample play: the whole of Macbeth. Feel free to change it.",
     "steps": {
       "editor": {
         "title": "Welcome to Macbeth",
-        "text": "This is the sample play: the whole of Macbeth. Feel free to change it. In the text, Enter creates the next element (act, scene, stage direction, speech) and Tab moves from the character name to the speech. Formatting follows your typing."
+        "text": "In the text, Enter creates the next element (act, scene, stage direction, speech) and Tab moves from the character name to the speech. Formatting follows your typing."
       },
       "modes": {
         "title": "Three modes",

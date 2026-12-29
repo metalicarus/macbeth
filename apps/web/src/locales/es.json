@@ -325,10 +325,11 @@
     "back": "Atrás",
     "next": "Siguiente",
     "done": "Empezar",
+    "example": "Esta es la obra de ejemplo: Macbeth completa, en inglés. Cámbiala a tu gusto.",
     "steps": {
       "editor": {
         "title": "Bienvenido a Macbeth",
-        "text": "Esta es la obra de ejemplo: Macbeth completa, en inglés. Cámbiala a tu gusto. En el texto, Enter crea el siguiente elemento (acto, escena, acotación, parlamento) y Tab pasa del nombre del personaje al parlamento. El formato sigue lo que escribes."
+        "text": "En el texto, Enter crea el siguiente elemento (acto, escena, acotación, parlamento) y Tab pasa del nombre del personaje al parlamento. El formato sigue lo que escribes."
       },
       "modes": {
         "title": "Tres modos",
