@@ -44,12 +44,13 @@ export interface FileType {
 export const MBTH_EXTENSION = 'mbth';
 export const MBTH_FILE: FileType = { extension: MBTH_EXTENSION, mime: MBTH_MIME_TYPE };
 export const PDF_FILE: FileType = { extension: 'pdf', mime: 'application/pdf' };
+export const FOUNTAIN_FILE: FileType = { extension: 'fountain', mime: 'text/plain' };
 
 /** O que o Importar aceita: Word, LibreOffice e Fountain. */
 export const IMPORT_FILES: FileType[] = [
   { extension: 'docx', mime: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' },
   { extension: 'odt', mime: 'application/vnd.oasis.opendocument.text' },
-  { extension: 'fountain', mime: 'text/plain' },
+  FOUNTAIN_FILE,
   { extension: 'spmd', mime: 'text/plain' },
   { extension: 'txt', mime: 'text/plain' },
 ];

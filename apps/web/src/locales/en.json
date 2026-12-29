@@ -46,7 +46,10 @@
       "generic": "The operation could not be completed: {detail}",
       "missing": "Couldn't open “{name}”. The file may have been moved or deleted; it was removed from the recent list."
     },
-    "exportPdf": "Export PDF",
+    "export": "Export",
+    "exportPdfHint": "Ready to print (Ctrl+P)",
+    "exportFountainHint": "Plain text, to open in other editors",
+    "exportFountainCutsHint": "Plain text, for other editors, without the cut text",
     "confirmClose": "The play has unsaved changes. Close anyway?",
     "exportShow": "Performance PDF",
     "exportShowHint": "Without the cut text (Ctrl+P)",
@@ -336,8 +339,8 @@
         "text": "Title page, format, revisions, notes, characters and the play's dictionary live here."
       },
       "export": {
-        "title": "PDF",
-        "text": "Creates a print-ready PDF. If the play has cuts, you choose between the performance version and the director's copy."
+        "title": "Export",
+        "text": "Creates a print-ready PDF (if the play has cuts, you choose between the performance version and the director's copy) or a Fountain file, for other editors."
       },
       "help": {
         "title": "Help",

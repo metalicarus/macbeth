@@ -46,7 +46,10 @@
       "generic": "Não foi possível concluir a operação: {detail}",
       "missing": "Não foi possível abrir “{name}”. O arquivo pode ter sido movido ou apagado; ele saiu da lista de recentes."
     },
-    "exportPdf": "Exportar PDF",
+    "export": "Exportar",
+    "exportPdfHint": "Pronto para imprimir (Ctrl+P)",
+    "exportFountainHint": "Texto puro, para abrir em outros editores",
+    "exportFountainCutsHint": "Texto puro, para outros editores, sem os trechos cortados",
     "confirmClose": "A peça tem alterações que não foram salvas. Fechar mesmo assim?",
     "exportShow": "PDF do espetáculo",
     "exportShowHint": "Sem os trechos cortados (Ctrl+P)",
@@ -336,8 +339,8 @@
         "text": "Folha de rosto, formatação, revisões, notas, personagens e o dicionário da peça ficam aqui."
       },
       "export": {
-        "title": "PDF",
-        "text": "Gera o PDF pronto para imprimir. Se a peça tiver cortes, você escolhe entre a versão do espetáculo e a cópia da direção."
+        "title": "Exportar",
+        "text": "Gera o PDF pronto para imprimir (com cortes na peça, você escolhe entre a versão do espetáculo e a cópia da direção) ou um arquivo Fountain, para outros editores."
       },
       "help": {
         "title": "Ajuda",
