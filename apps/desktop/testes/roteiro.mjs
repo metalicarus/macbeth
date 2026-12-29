@@ -46,8 +46,10 @@ const contem = (seletor, texto) => `document.querySelector(${JSON.stringify(sele
 const SALVA = `!!document.querySelector('.topbar .status:not(.dirty)')`;
 
 /**
- * Roda os passos. Um que falha não impede os seguintes. Devolve o resultado
- * de cada um e os erros que apareceram no app.
+ * Roda os passos. Um que falha não impede os seguintes, a não ser o
+ * primeiro: sem conversar com a janela não há o que conferir, e no lugar dos
+ * outros vai um diagnóstico do sistema. Devolve o resultado de cada passo e
+ * os avisos que apareceram no app.
  */
 export async function rodar(sistema, { pasta, documentos }) {
   // Espaço, acento e "&" no caminho: o que mais costuma quebrar no Windows.
@@ -101,6 +103,13 @@ export async function rodar(sistema, { pasta, documentos }) {
     await janela.ate('a peça de exemplo', contem('.ProseMirror', 'When shall we three meet again'));
     await janela.ate('o guia de boas-vindas', `!!document.querySelector('.guide')`);
   });
+  if (!janela) {
+    const diagnostico = await sistema.diagnostico().catch((erro) => `sem diagnóstico: ${erro.message}`);
+    console.log(diagnostico);
+    resultados[0].falha += `\n${diagnostico}`;
+    await sistema.fechar().catch(() => {});
+    return { resultados, avisos };
+  }
 
   await passo('Fechar o guia e ver o corretor ortográfico', async () => {
     await janela.tecla('Escape');

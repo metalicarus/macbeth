@@ -28,11 +28,13 @@ const processo = basename(exe);
 const { identifier } = JSON.parse(readFileSync(new URL('../src-tauri/tauri.conf.json', import.meta.url), 'utf8'));
 
 const PORTA = 9222;
-// O WebView2 lê daqui os argumentos do navegador; é o que abre a porta para o teste.
-const env = {
-  ...process.env,
-  WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${PORTA} --remote-allow-origins=*`,
-};
+/*
+ * Os argumentos do navegador que abrem a porta para o teste. O WebView2 os lê
+ * da variável de ambiente ou, por programa, do registro; vão pelos dois.
+ */
+const ARGUMENTOS = `--remote-debugging-port=${PORTA} --remote-allow-origins=*`;
+const env = { ...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: ARGUMENTOS };
+const REGISTRO = 'HKCU\\Software\\Policies\\Microsoft\\Edge\\WebView2\\AdditionalBrowserArguments';
 
 const powershell = (comando) => executar('powershell', ['-NoProfile', '-NonInteractive', '-Command', comando], { env });
 const entreAspas = (texto) => `'${texto.replaceAll("'", "''")}'`;
@@ -74,6 +76,24 @@ const sistema = {
     }
   },
 
+  /** Por que a janela não respondeu: o app abriu? o WebView2 recebeu a porta? algo caiu? */
+  async diagnostico() {
+    const { stdout } = await powershell(`
+      $ErrorActionPreference = 'SilentlyContinue'
+      '--- app'
+      Get-Process -Name ${entreAspas(processo.replace(/\.exe$/i, ''))} | ForEach-Object { "$($_.Id) janela='$($_.MainWindowTitle)' responde=$($_.Responding)" }
+      '--- WebView2 (processo principal)'
+      Get-CimInstance Win32_Process -Filter "Name='msedgewebview2.exe'" | Where-Object CommandLine -notlike '*--type=*' | ForEach-Object { $_.CommandLine }
+      '--- versao do WebView2'
+      (Get-ItemProperty 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\EdgeUpdate\\Clients\\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}').pv
+      '--- portas abertas pelo WebView2'
+      $ids = (Get-Process msedgewebview2).Id
+      Get-NetTCPConnection -State Listen | Where-Object OwningProcess -in $ids | ForEach-Object { "$($_.LocalAddress):$($_.LocalPort)" }
+      '--- quedas de programa'
+      Get-WinEvent -FilterHashtable @{ LogName = 'Application'; Level = 2; StartTime = (Get-Date).AddMinutes(-5) } -MaxEvents 5 | ForEach-Object { $_.Message }`);
+    return stdout.replaceAll('\r', '').trim();
+  },
+
   async capturarTela(arquivo) {
     await powershell(`
       Add-Type -AssemblyName System.Windows.Forms, System.Drawing
@@ -83,6 +103,8 @@ const sistema = {
       $i.Save(${entreAspas(arquivo)})`);
   },
 };
+
+await executar('reg', ['add', REGISTRO, '/v', processo, '/t', 'REG_SZ', '/d', ARGUMENTOS, '/f']);
 
 const { resultados, avisos } = await rodar(sistema, { pasta, documentos: join(homedir(), 'Documents') });
 
@@ -97,5 +119,8 @@ if (process.env.GITHUB_STEP_SUMMARY) {
   ];
   appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${linhas.join('\n')}\n`);
 }
+// Anotação na página da execução, que se lê sem abrir o log.
+const anotacao = (texto) => texto.replaceAll('%', '%25').replaceAll('\r', '').replaceAll('\n', '%0A');
+for (const { nome, falha } of falhas) console.log(`::error title=${nome.replaceAll(':', ' –').replaceAll(',', ' ')}::${anotacao(falha)}`);
 for (const aviso of avisos) console.log(`aviso  ${aviso}`);
 process.exit(falhas.length ? 1 : 0);
