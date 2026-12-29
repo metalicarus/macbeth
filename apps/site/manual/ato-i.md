@@ -7,7 +7,7 @@ A tela do Macbeth tem quatro partes: a barra do alto, o sumário à esquerda, a 
 
 ## Barra do alto
 
-Os modos (**Escrever**, **Estrutura**, **Ensaiar**), os arquivos (**Novo**, **Abrir**, **Importar**, **Exportar PDF**, **Salvar**), o visual (**Papel** ou **Coxia**), os botões que mostram ou escondem o **Sumário** e o painel **Peça**, a língua da interface e o menu **?**.
+Os modos (**Escrever**, **Estrutura**, **Ensaiar**), os arquivos (**Novo**, **Abrir**, **Importar**, **Exportar**, **Salvar**), o visual (**Papel** ou **Coxia**), os botões que mostram ou escondem o **Sumário** e o painel **Peça**, a língua da interface e o menu **?**.
 
 **Em janela estreita**, a barra se ajeita sozinha: **Novo**, **Abrir** e **Importar** entram no menu **Arquivo**, **Papel** e **Coxia** viram um botão só e, se faltar espaço, os botões passam para uma segunda linha. O **Sumário** e o painel **Peça** abrem por cima do texto, como uma gaveta: clique fora dela ou aperte **Esc** para fechar.
 
