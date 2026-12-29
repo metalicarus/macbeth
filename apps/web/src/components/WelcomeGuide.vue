@@ -9,6 +9,8 @@ import { useI18n } from 'vue-i18n';
  */
 
 const open = defineModel<boolean>('open', { required: true });
+/** A peça aberta é a de exemplo: o primeiro balão a apresenta. */
+defineProps<{ example: boolean }>();
 const { t } = useI18n();
 
 const STEPS = ['editor', 'modes', 'panel', 'export', 'help'] as const;
@@ -118,7 +120,10 @@ onBeforeUnmount(() => {
     <div ref="bubble" class="bubble" :style="bubbleStyle">
       <small class="progress">{{ t('guide.progress', { step: step + 1, total: STEPS.length }) }}</small>
       <h3>{{ t(`guide.steps.${name}.title`) }}</h3>
-      <p>{{ t(`guide.steps.${name}.text`) }}</p>
+      <p>
+        <template v-if="example && name === 'editor'">{{ t('guide.example') }}{{ ' ' }}</template>
+        {{ t(`guide.steps.${name}.text`) }}
+      </p>
       <div class="actions">
         <button v-if="!last" type="button" class="skip" @click="close">{{ t('guide.skip') }}</button>
         <span class="spacer" />

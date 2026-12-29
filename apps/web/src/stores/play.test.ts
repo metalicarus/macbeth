@@ -243,6 +243,31 @@ describe('idioma da peça', () => {
   });
 });
 
+describe('primeira abertura', () => {
+  it('sem arquivo, mostra a peça de exemplo', async () => {
+    const store = usePlayStore();
+    await store.openFirstExample();
+    expect(store.play.titlePage.title).toBe('Macbeth');
+    expect(store.isExample).toBe(true);
+    store.newPlay();
+    expect(store.isExample).toBe(false);
+  });
+
+  it.each(['antes', 'durante', 'depois'])('o arquivo do duplo clique fica na tela, chegando %s do exemplo', async (when) => {
+    fakeFiles({ name: 'Do colega.mbth', bytes: writeMbth({ play: createPlay({ title: 'Do colega' }), extras: {} }) });
+    const store = usePlayStore();
+    if (when === 'antes') await store.openPath('/peças/Do colega.mbth');
+    const example = store.openFirstExample();
+    if (when === 'durante') await store.openPath('/peças/Do colega.mbth');
+    await example;
+    if (when === 'depois') await store.openPath('/peças/Do colega.mbth');
+
+    expect(store.fileName).toBe('Do colega.mbth');
+    expect(store.play.titlePage.title).toBe('Do colega');
+    expect(store.isExample).toBe(false);
+  });
+});
+
 describe('importar', () => {
   it('abre a peça importada como nova, não salva, com o nome do arquivo como título', async () => {
     fakeFiles({ name: 'A noite escocesa.fountain', bytes: strToU8('MACBETH\nOlá.\n\nBANQUO\nOi.') });

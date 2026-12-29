@@ -69,7 +69,8 @@ async function openExample() {
 }
 
 // Na abertura: primeiro o trabalho que ficou sem salvar quando o app (ou o
-// computador) caiu; na primeira vez, a peça de exemplo e o guia; depois, se
+// computador) caiu; na primeira vez, a peça de exemplo (a não ser que um
+// arquivo tenha sido aberto por duplo clique) e o guia; depois, se
 // houver, a versão nova do app.
 onMounted(async () => {
   await store.checkRecovery((copy, recovered) => {
@@ -79,7 +80,7 @@ onMounted(async () => {
   });
   if (isFirstRun()) {
     markWelcomed();
-    if (!dirty.value) await store.openExample();
+    await store.openFirstExample();
     guideOpen.value = true;
   }
   await checkForUpdates({
@@ -153,7 +154,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
     </header>
     <ShortcutsDialog v-model:open="shortcutsOpen" />
     <AboutDialog v-model:open="aboutOpen" />
-    <WelcomeGuide v-model:open="guideOpen" />
+    <WelcomeGuide v-model:open="guideOpen" :example="store.isExample" />
     <div class="body" :style="{ gridTemplateColumns: columns }">
       <NoticeBar />
       <OutlinePane v-if="showOutline" :class="{ drawer: layout.narrow, 'drawer-left': layout.narrow }" />

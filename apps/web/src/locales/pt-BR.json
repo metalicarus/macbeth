@@ -325,10 +325,11 @@
     "back": "Voltar",
     "next": "Próximo",
     "done": "Começar",
+    "example": "Esta é a peça de exemplo: Macbeth inteira, em inglês. Mexa à vontade.",
     "steps": {
       "editor": {
         "title": "Bem-vindo ao Macbeth",
-        "text": "Esta é a peça de exemplo: Macbeth inteira, em inglês. Mexa à vontade. No texto, Enter cria o próximo elemento (ato, cena, rubrica, fala) e Tab passa do nome do personagem para a fala. A formatação acompanha a digitação."
+        "text": "No texto, Enter cria o próximo elemento (ato, cena, rubrica, fala) e Tab passa do nome do personagem para a fala. A formatação acompanha a digitação."
       },
       "modes": {
         "title": "Três modos",
