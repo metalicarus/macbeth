@@ -9,7 +9,7 @@
  * segurança). Não é para rodar no computador de quem usa o Macbeth.
  */
 import { execFile, spawn } from 'node:child_process';
-import { appendFileSync, readFileSync, rmSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync, rmSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { basename, join } from 'node:path';
 import { promisify } from 'node:util';
@@ -77,8 +77,16 @@ const sistema = {
 
   async apagarDados() {
     for (const base of [process.env.LOCALAPPDATA, process.env.APPDATA]) {
-      // O WebView2 demora um pouco para soltar os arquivos depois que o app fecha.
-      rmSync(join(base, identifier), { recursive: true, force: true, maxRetries: 20, retryDelay: 500 });
+      const dados = join(base, identifier);
+      // O WebView2 ainda grava por uns segundos depois que o app fecha: tenta até ele soltar a pasta.
+      await ate(
+        `apagar ${dados}`,
+        async () => {
+          rmSync(dados, { recursive: true, force: true });
+          return !existsSync(dados);
+        },
+        45_000,
+      );
     }
   },
 
