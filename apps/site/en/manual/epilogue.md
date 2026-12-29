@@ -39,6 +39,7 @@ The **?** menu → **Keyboard shortcuts** (or <kbd>Ctrl</kbd>+<kbd>/</kbd> or <k
 | <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Forward / back inside a speech |
 | <kbd>Shift</kbd>+<kbd>Enter</kbd> | Break the verse line |
 | <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> | Undo / Redo |
+| <kbd>Ctrl</kbd>+<kbd>F</kbd> / <kbd>Ctrl</kbd>+<kbd>H</kbd> | Find / Find and replace |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd> | Cut or restore |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>M</kbd> | New note |
 | <kbd>Ctrl</kbd>+<kbd>=</kbd> / <kbd>Ctrl</kbd>+<kbd>−</kbd> / <kbd>Ctrl</kbd>+<kbd>0</kbd> | Zoom in / out / back to 100% |

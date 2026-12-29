@@ -24,7 +24,9 @@
     "toolbar": {
       "cut": "Cortar",
       "cutHint": "Corta o trecho selecionado ou, sem seleção, a fala inteira. De novo, desfaz o corte. (Ctrl+Shift+X)",
-      "showCuts": "Mostrar cortes"
+      "showCuts": "Mostrar cortes",
+      "find": "Localizar",
+      "findHint": "Localizar no texto da peça (Ctrl+F)"
     }
   },
   "file": {
@@ -270,7 +272,10 @@
       "revealNext": "Mostra a próxima fala sua",
       "zoomIn": "Aumenta o texto (Escrever e Ensaiar)",
       "zoomOut": "Diminui o texto",
-      "zoomReset": "Volta o texto a 100%"
+      "zoomReset": "Volta o texto a 100%",
+      "find": "Localizar no texto (com um trecho selecionado, procura por ele)",
+      "replace": "Localizar e substituir",
+      "findStep": "Próximo e anterior, com a busca aberta"
     },
     "keys": {
       "space": "Espaço"
@@ -346,5 +351,22 @@
     "out": "Diminuir",
     "reset": "Voltar a 100%",
     "textSize": "Tamanho do texto"
+  },
+  "find": {
+    "label": "Localizar e substituir",
+    "query": "Localizar",
+    "replacement": "Substituir por",
+    "count": "{current} de {total}",
+    "none": "nada encontrado",
+    "previous": "Anterior",
+    "next": "Próximo",
+    "exact": "Diferenciar maiúsculas e acentos",
+    "replace": "Substituir",
+    "replaceOne": "Trocar este",
+    "replaceAll": "Trocar todos",
+    "close": "Fechar",
+    "replaced": "Nenhuma troca feita. | 1 troca feita. | {n} trocas feitas.",
+    "namesKept": "nenhum | 1 nome de personagem ficou como estava. | {n} nomes de personagem ficaram como estavam.",
+    "nameHint": "Nome de personagem: para trocá-lo em todas as falas, use Personagens, no painel Peça."
   }
 }

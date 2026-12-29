@@ -39,6 +39,7 @@ O menu **?** → **Atalhos de teclado** (ou <kbd>Ctrl</kbd>+<kbd>/</kbd> ou <kbd
 | <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Avança / volta dentro da fala |
 | <kbd>Shift</kbd>+<kbd>Enter</kbd> | Quebra o verso |
 | <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> | Desfazer / Refazer |
+| <kbd>Ctrl</kbd>+<kbd>F</kbd> / <kbd>Ctrl</kbd>+<kbd>H</kbd> | Localizar / Localizar e substituir |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd> | Cortar ou descortar |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>M</kbd> | Nova nota |
 | <kbd>Ctrl</kbd>+<kbd>=</kbd> / <kbd>Ctrl</kbd>+<kbd>−</kbd> / <kbd>Ctrl</kbd>+<kbd>0</kbd> | Aumenta / diminui / volta a 100% o zoom |

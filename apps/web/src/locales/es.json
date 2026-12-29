@@ -24,7 +24,9 @@
     "toolbar": {
       "cut": "Cortar",
       "cutHint": "Corta el texto seleccionado o, sin selección, el parlamento entero. Otra vez, deshace el corte. (Ctrl+Shift+X)",
-      "showCuts": "Mostrar cortes"
+      "showCuts": "Mostrar cortes",
+      "find": "Buscar",
+      "findHint": "Buscar en el texto de la obra (Ctrl+F)"
     }
   },
   "file": {
@@ -270,7 +272,10 @@
       "revealNext": "Muestra tu siguiente parlamento",
       "zoomIn": "Amplía el texto (Escribir y Ensayar)",
       "zoomOut": "Reduce el texto",
-      "zoomReset": "Devuelve el texto al 100%"
+      "zoomReset": "Devuelve el texto al 100%",
+      "find": "Buscar en el texto (con un fragmento seleccionado, lo busca)",
+      "replace": "Buscar y reemplazar",
+      "findStep": "Siguiente y anterior, con la búsqueda abierta"
     },
     "keys": {
       "space": "Espacio"
@@ -346,5 +351,22 @@
     "out": "Reducir",
     "reset": "Volver al 100%",
     "textSize": "Tamaño del texto"
+  },
+  "find": {
+    "label": "Buscar y reemplazar",
+    "query": "Buscar",
+    "replacement": "Reemplazar por",
+    "count": "{current} de {total}",
+    "none": "sin resultados",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "exact": "Distinguir mayúsculas y acentos",
+    "replace": "Reemplazar",
+    "replaceOne": "Cambiar este",
+    "replaceAll": "Cambiar todos",
+    "close": "Cerrar",
+    "replaced": "Ningún cambio hecho. | 1 cambio hecho. | {n} cambios hechos.",
+    "namesKept": "ninguno | 1 nombre de personaje quedó como estaba. | {n} nombres de personaje quedaron como estaban.",
+    "nameHint": "Nombre de personaje: para cambiarlo en todos los parlamentos, usa Personajes, en el panel Obra."
   }
 }

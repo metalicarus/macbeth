@@ -24,7 +24,9 @@
     "toolbar": {
       "cut": "Cut",
       "cutHint": "Cuts the selected text or, with no selection, the whole line. Again to restore it. (Ctrl+Shift+X)",
-      "showCuts": "Show cuts"
+      "showCuts": "Show cuts",
+      "find": "Find",
+      "findHint": "Find in the play's text (Ctrl+F)"
     }
   },
   "file": {
@@ -270,7 +272,10 @@
       "revealNext": "Shows your next line",
       "zoomIn": "Makes the text larger (Write and Rehearse)",
       "zoomOut": "Makes the text smaller",
-      "zoomReset": "Puts the text back to 100%"
+      "zoomReset": "Puts the text back to 100%",
+      "find": "Find in the text (with a selection, searches for it)",
+      "replace": "Find and replace",
+      "findStep": "Next and previous, while the search is open"
     },
     "keys": {
       "space": "Space"
@@ -346,5 +351,22 @@
     "out": "Zoom out",
     "reset": "Back to 100%",
     "textSize": "Text size"
+  },
+  "find": {
+    "label": "Find and replace",
+    "query": "Find",
+    "replacement": "Replace with",
+    "count": "{current} of {total}",
+    "none": "no matches",
+    "previous": "Previous",
+    "next": "Next",
+    "exact": "Match case and accents",
+    "replace": "Replace",
+    "replaceOne": "Replace this",
+    "replaceAll": "Replace all",
+    "close": "Close",
+    "replaced": "Nothing replaced. | 1 replacement made. | {n} replacements made.",
+    "namesKept": "none | 1 character name was left as it was. | {n} character names were left as they were.",
+    "nameHint": "Character name: to change it in every speech, use Characters, in the Play panel."
   }
 }
